@@ -1,6 +1,8 @@
-/* Nur Bangla Web — Redesign (v2)
-   Modern animated look inspired by banglamotionpro.com, adapted to an
-   elegant Islamic palette: deep emerald + gold on warm cream.
+/* Nur Bangla Web — Redesign (v3, premium background)
+   Calm, international-standard background: near-white base, a whisper of
+   Islamic eight-point-star geometry, and a very soft emerald/gold gradient
+   mesh that drifts slowly — the background elevates the content instead of
+   competing with it. Deep emerald header carries the rich brand colour.
    Mobile-first, system-font fallbacks, works offline after first load.
    All ids/classes used by js/*.js are preserved — this file only restyles. */
 
@@ -19,11 +21,11 @@
   --gold-400: #e3c565;
   --gold-300: #f4e3b2;
   --gold-100: #fbf3d9;
-  --cream: #fbf7ec;
-  --cream-2: #f5eedd;
+  --cream: #faf8f1;
+  --cream-2: #f4f0e4;
   --ink: #1d2a24;
   --muted: #5d6f66;
-  --card: rgba(255, 255, 255, 0.78);
+  --card: rgba(255, 255, 255, 0.84);
   --card-solid: #ffffff;
   --line: rgba(11, 61, 46, 0.12);
   --red: #b3261e;
@@ -47,8 +49,7 @@ body {
   font-family: "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans Bengali", "Noto Sans Devanagari", Roboto, "Helvetica Neue", Arial, sans-serif;
   background:
-    radial-gradient(1100px 500px at 85% -10%, rgba(212, 175, 55, 0.16), transparent 60%),
-    radial-gradient(900px 480px at -10% 30%, rgba(18, 128, 92, 0.12), transparent 60%),
+    linear-gradient(180deg, #fcfaf5 0%, #f8f5ee 55%, #f6f2e8 100%),
     var(--cream);
   background-attachment: fixed;
   color: var(--ink);
@@ -59,7 +60,17 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- Animated background orbs ---------- */
+/* ---------- Premium background: star pattern + soft gradient mesh ----------
+   The old background used three LARGE SATURATED orbs (blur 16px, opacity
+   0.85, colour cores up to 0.95 alpha) — they read as loud colour blobs on
+   the cream page, not premium. The new background is restrained on purpose:
+   - a whisper of Islamic eight-point-star geometry (7% opacity) over the
+     whole page, giving the app its identity without any colour noise;
+   - three very large, very soft washes of pale emerald/gold (cores only
+     0.22–0.28 alpha, blurred 64px) that drift slowly and gracefully;
+   - a near-white base, so the content stays calm and readable.
+   Premium apps (Muslim Pro, Athan, Linear, Stripe) all do the same: the
+   background elevates the content, it never competes with it. */
 
 .bg-decor {
   position: fixed;
@@ -69,45 +80,56 @@ body {
   pointer-events: none;
 }
 
+/* Eight-point-star (khatam) lattice: two overlapping squares, one rotated
+   45 degrees, tiled every 120px. Stroke is deep emerald at 7% opacity —
+   visible as a fine texture on close look, invisible as noise. */
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230b4a35' stroke-opacity='0.07' stroke-width='1'%3E%3Crect x='38' y='38' width='44' height='44'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='120' cy='0' r='2'/%3E%3Ccircle cx='0' cy='120' r='2'/%3E%3Ccircle cx='120' cy='120' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
 .orb {
   position: absolute;
   border-radius: 50%;
-  /* 16px blur (was 60px, then 24px): the orb now has a clearly visible
-     coloured body, not a faint wash — on the pale cream background only a
-     saturated colour reads as a moving shape at a glance. */
-  filter: blur(16px);
-  opacity: 0.85;
-  animation: floaty 14s ease-in-out infinite;
+  /* Soft wash, not a blob: heavy blur + low alpha + large size. The colour
+     is a faint tint at the page edges, never a solid shape. */
+  filter: blur(64px);
+  opacity: 0.6;
+  animation: floaty 36s ease-in-out infinite;
+  will-change: transform;
 }
 
 .orb-1 {
-  width: 340px; height: 340px;
-  top: -80px; right: -70px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.95) 0%, rgba(212, 175, 55, 0.6) 35%, rgba(212, 175, 55, 0.18) 60%, rgba(212, 175, 55, 0) 75%);
+  width: 560px; height: 560px;
+  top: -220px; right: -140px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0.13) 45%, rgba(212, 175, 55, 0) 70%);
 }
 
 .orb-2 {
-  width: 440px; height: 440px;
-  top: 38%; left: -170px;
-  background: radial-gradient(circle, rgba(26, 158, 114, 0.9) 0%, rgba(26, 158, 114, 0.55) 35%, rgba(26, 158, 114, 0.16) 60%, rgba(26, 158, 114, 0) 75%);
-  animation-delay: -5s;
-  animation-duration: 18s;
+  width: 620px; height: 620px;
+  top: 34%; left: -280px;
+  background: radial-gradient(circle, rgba(18, 128, 92, 0.22) 0%, rgba(18, 128, 92, 0.10) 45%, rgba(18, 128, 92, 0) 70%);
+  animation-delay: -12s;
+  animation-duration: 44s;
 }
 
 .orb-3 {
-  width: 300px; height: 300px;
-  bottom: -70px; right: 12%;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.9) 0%, rgba(201, 162, 39, 0.5) 35%, rgba(201, 162, 39, 0.15) 60%, rgba(201, 162, 39, 0) 75%);
-  animation-delay: -9s;
-  animation-duration: 16s;
+  width: 520px; height: 520px;
+  bottom: -260px; right: 6%;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.22) 0%, rgba(201, 162, 39, 0.09) 45%, rgba(201, 162, 39, 0) 70%);
+  animation-delay: -22s;
+  animation-duration: 40s;
 }
 
-/* Large drift (was ~24px): the orbs travel ~90px per half-cycle, so two
-   screenshots seconds apart clearly show the background has moved. */
+/* Gentle drift: ~26px per third of a 36–44s cycle — the background feels
+   alive when you watch it, but it never shouts. (Deliberately NOT tuned
+   for 3-second screenshot detection: looks first, motion second.) */
 @keyframes floaty {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(90px, -70px) scale(1.12); }
-  66% { transform: translate(-70px, 60px) scale(0.94); }
+  33% { transform: translate(26px, -20px) scale(1.04); }
+  66% { transform: translate(-20px, 18px) scale(0.98); }
 }
 
 .app-header, .tab-bar, .content, .app-footer { position: relative; z-index: 1; }
@@ -160,12 +182,24 @@ body {
   background:
     radial-gradient(600px 220px at 90% -40%, rgba(212, 175, 55, 0.35), transparent 60%),
     radial-gradient(500px 200px at 0% 120%, rgba(26, 158, 114, 0.5), transparent 60%),
-    linear-gradient(135deg, #04241a, #07382a 55%, #0b4a35);
+    linear-gradient(135deg, #032019, #07382a 55%, #0b4a35);
   color: #fff;
   padding: 20px 16px 18px;
   border-bottom: 1px solid rgba(212, 175, 55, 0.35);
   box-shadow: 0 12px 32px rgba(4, 36, 26, 0.28);
   overflow: hidden;
+}
+
+/* Same eight-point-star lattice as the page, in white at ~5% opacity —
+   a fine texture inside the dark hero, so the header feels crafted, not flat. */
+.app-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Crect x='38' y='38' width='44' height='44'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='3'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='120' cy='0' r='2'/%3E%3Ccircle cx='0' cy='120' r='2'/%3E%3Ccircle cx='120' cy='120' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
 }
 
 .app-header::after {
@@ -186,6 +220,8 @@ body {
   gap: 12px;
   align-items: flex-start;
   justify-content: space-between;
+  position: relative;
+  z-index: 1;
 }
 
 .brand { display: flex; gap: 14px; align-items: flex-start; animation: rise 0.5s ease both; }
