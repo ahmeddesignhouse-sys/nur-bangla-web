@@ -113,7 +113,17 @@
       arabicLabel: 'আরবি',
       whenLabel: 'কখন পড়বেন',
       howLabel: 'কীভাবে করবেন',
-      referenceLabel: 'সূত্র'
+      referenceLabel: 'সূত্র',
+      // Quran audio (Fix 1) + desktop side panel (Fix 2) + prayer guides (Fix 3)
+      quranReciter: 'তিলাওয়াত: মিশারী রশিদ আল-আফাসী',
+      sideToday: 'আজ এক নজরে',
+      quickLinks: 'দ্রুত লিংক',
+      howToPray: 'কীভাবে পড়বেন',
+      guideRakat: 'রাকাত',
+      guideSteps: 'ধাপসমূহ',
+      guideSurahs: 'গুরুত্বপূর্ণ সূরা ও দোয়া',
+      guideNote: 'লক্ষ্য করুন',
+      guideClose: 'বন্ধ করুন'
     },
     en: {
       prayer: 'Prayer', quran: 'Quran', hadith: 'Hadith', dua: 'Dua',
@@ -213,7 +223,17 @@
       arabicLabel: 'Arabic',
       whenLabel: 'When to Read',
       howLabel: 'How to Do',
-      referenceLabel: 'Source'
+      referenceLabel: 'Source',
+      // Quran audio (Fix 1) + desktop side panel (Fix 2) + prayer guides (Fix 3)
+      quranReciter: 'Recitation: Mishary Rashid Alafasy',
+      sideToday: 'Today at a Glance',
+      quickLinks: 'Quick Links',
+      howToPray: 'How to pray',
+      guideRakat: 'Rakats',
+      guideSteps: 'Steps',
+      guideSurahs: 'Key surahs & duas',
+      guideNote: 'Note',
+      guideClose: 'Close'
     },
     hi: {
       prayer: 'नमाज़', quran: 'क़ुरआन', hadith: 'हदीस', dua: 'दुआ',
@@ -313,7 +333,114 @@
       arabicLabel: 'अरबी',
       whenLabel: 'कब पढ़ें',
       howLabel: 'कैसे करें',
-      referenceLabel: 'संदर्भ'
+      referenceLabel: 'संदर्भ',
+      // Quran audio (Fix 1) + desktop side panel (Fix 2) + prayer guides (Fix 3)
+      quranReciter: 'तिलावत: मिशारी रशीद अल-अफ़ासी',
+      sideToday: 'आज एक नज़र में',
+      quickLinks: 'त्वरित लिंक',
+      howToPray: 'कैसे पढ़ें',
+      guideRakat: 'रकअतें',
+      guideSteps: 'चरण',
+      guideSurahs: 'महत्वपूर्ण सूरहें व दुआएँ',
+      guideNote: 'ध्यान दें',
+      guideClose: 'बंद करें'
+    }
+  };
+
+  // ---- Prayer guides (Fix 3) — standard Hanafi practice -----------------
+  // Generic steps (same for every prayer); per-prayer rakat counts reuse
+  // the existing fajrRakat / dhuhrRakat / ... keys. Notes and key
+  // surahs/duas are per prayer, in all three UI languages.
+  var GUIDE_STEPS = {
+    bn: [
+      'ওযু করুন — হাত, মুখ, মাথা মাসেহ ও পা ধুয়ে পবিত্র হোন।',
+      'কিবলার দিকে মুখ করে মনে মনে নিয়ত করুন (যেমন: ফজরের ২ রাকাত ফরয পড়ছি)।',
+      'তাকবীর বলুন — "আল্লাহু আকবার" বলে হাত বেঁধে দাঁড়ান।',
+      'সানা পড়ুন, তারপর সূরা আল-ফাতিহা ও অন্য একটি সূরা পড়ুন।',
+      'রুকু করুন — পিঠ সোজা রেখে ৩ বার "সুবহানা রব্বিয়াল আযীম" পড়ুন।',
+      'সিজদা করুন — ২ বার সিজদায় "সুবহানা রব্বিয়াল আ\'লা" পড়ুন।',
+      'শেষ রাকাতে তাশাহহুদ, দরুদ ও দোয়া পড়ে দুই দিকে সালাম ফেরান।'
+    ],
+    en: [
+      'Perform wudu — wash hands, face, head (masah) and feet to be pure.',
+      'Face the Qibla and make niyyah in your heart (e.g. "I intend to pray 2 rakats of Fajr Fard").',
+      'Say the takbir — "Allahu Akbar" — and fold your hands while standing.',
+      'Recite Sana, then Surah Al-Fatiha and another surah.',
+      'Bow in ruku — keep your back straight and say "Subhana Rabbiyal Azeem" 3 times.',
+      'Prostrate in sujud — say "Subhana Rabbiyal A\'la" 3 times in each of the 2 sujuds.',
+      'In the last rakat recite Tashahhud, Darud and dua, then give salam to both sides.'
+    ],
+    hi: [
+      'वुज़ू करें — हाथ, चेहरा, सिर का मसह और पैर धोकर पाक हो जाएँ।',
+      'क़िबला की ओर मुँह करके दिल में निय्यत करें (जैसे: "मैं फ़ज्र के २ रकअत फ़र्ज़ पढ़ रहा हूँ")।',
+      'तकबीर कहें — "अल्लाहु अकबर" — और खड़े होकर हाथ बाँधें।',
+      'सना पढ़ें, फिर सूरह अल-फ़ातिहा और एक और सूरह पढ़ें।',
+      'रुकू करें — पीठ सीधी रखकर ३ बार "सुब्हान रब्बियल अज़ीम" पढ़ें।',
+      'सजदा करें — दोनों सजदों में ३ बार "सुब्हान रब्बियल आला" पढ़ें।',
+      'आख़िरी रकअत में तशह्हुद, दरूद और दुआ पढ़कर दोनों तरफ़ सलाम फेरें।'
+    ]
+  };
+
+  var PRAYER_GUIDES = {
+    fajr: {
+      note: {
+        bn: 'ফজরের ২ রাকাত সুন্নত খুবই গুরুত্বপূর্ণ (সুন্নতে মুয়াক্কাদাহ) — সূর্যোদয়ের আগেই পড়ে নিন।',
+        en: 'The 2 Sunnah rakats of Fajr are strongly emphasized (Sunnah Mu\'akkadah) — pray before sunrise.',
+        hi: 'फ़ज्र की २ सुन्नत रकअतें बहुत अहम हैं (सुन्नते मुअक्कदा) — सूरज निकलने से पहले पढ़ लें।'
+      },
+      surahs: {
+        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
+        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
+        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
+      }
+    },
+    dhuhr: {
+      note: {
+        bn: 'ফরযের আগে ৪ রাকাত সুন্নতে মুয়াক্কাদাহ ও পরে ২ রাকাত সুন্নতে মুয়াক্কাদাহ পড়ুন। ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
+        en: 'Pray 4 Sunnah Mu\'akkadah before the Fard and 2 after. In the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.',
+        hi: 'फ़र्ज़ से पहले ४ सुन्नते मुअक्कदा और बाद में २ सुन्नते मुअक्कदा पढ़ें। फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
+      },
+      surahs: {
+        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
+        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
+        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
+      }
+    },
+    asr: {
+      note: {
+        bn: 'আসরের ৪ রাকাত সুন্নত গাইরে মুয়াক্কাদাহ (ঐচ্ছিক)। সূর্যাস্তের মাকরুহ সময় শুরু হওয়ার আগেই আসর পড়ে নিন।',
+        en: 'The 4 Sunnah rakats of Asr are Ghair Mu\'akkadah (optional). Pray Asr before the sunset makruh time begins.',
+        hi: 'अस्र की ४ सुन्नत रकअतें ग़ैर मुअक्कदा (ऐच्छिक) हैं। सूरज डूबने के मकरूह समय से पहले अस्र पढ़ लें।'
+      },
+      surahs: {
+        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
+        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
+        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
+      }
+    },
+    maghrib: {
+      note: {
+        bn: 'মাগরিব সূর্যাস্তের পরপরই পড়ুন। ফরযের ৩য় রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
+        en: 'Pray Maghrib soon after sunset. In the 3rd Fard rakat, recite only Surah Al-Fatiha.',
+        hi: 'मग़रिब सूरज डूबते ही पढ़ लें। फ़र्ज़ की तीसरी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
+      },
+      surahs: {
+        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
+        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
+        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
+      }
+    },
+    isha: {
+      note: {
+        bn: 'বিতর ওয়াজিব — ৩য় রাকাতে সূরা ফাতিহা ও অন্য সূরার পর দোয়া কুনুত পড়ুন। ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
+        en: 'Witr is Wajib — in the 3rd rakat, after Surah Al-Fatiha and another surah, recite Dua Qunut. In the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.',
+        hi: 'वित्र वाजिब है — तीसरी रकअत में सूरह फ़ातिहा और सूरह के बाद दुआ-ए-क़ुनूत पढ़ें। फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
+      },
+      surahs: {
+        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম, দোয়া কুনুত ও সালামের আগের দোয়া।',
+        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim, Dua Qunut and the dua before salam.',
+        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम, दुआ-ए-क़ुनूत और सलाम से पहले की दुआ।'
+      }
     }
   };
 
@@ -380,6 +507,10 @@
   var audioContext = 'daily';   // 'daily' | 'reader' — which play button owns it
   var audioTriedV2 = false;     // v2 fallback already attempted for this id
 
+  // ---- Quran audio (Fix 1) state --------------------------------------------
+  var quranAudio = null;        // one shared <audio> element for ayah recitation
+  var quranPlayingKey = null;   // 's049a003' currently loaded, else null
+
   try {
     var savedSpeed = parseFloat(localStorage.getItem('nur-hadith-speed'));
     if ([0.75, 1, 1.25, 1.5].indexOf(savedSpeed) !== -1) audioSpeed = savedSpeed;
@@ -422,6 +553,8 @@
   // ---- Formatting ----------------------------------------------------------
 
   function digits(value) { return NurHijri.toDigits(value, lang); }
+
+  function pad3(n) { return ('00' + parseInt(n, 10)).slice(-3); }
 
   // 12-hour time with a localized day-part label.
   function formatTime12h(minute) {
@@ -570,10 +703,12 @@
       var badge = '';
       if (r.key === next.waqt && !next.isTomorrow) { cls += ' is-next'; badge = '<span class="prayer-badge">▸ ' + t('nextPrayer') + '</span>'; }
       if (r.key === current) { cls += ' is-current'; }
+      var guideBtn = r.key === 'sunrise' ? '' :
+        '<button type="button" class="guide-btn" data-prayer="' + r.key + '">' + esc(t('howToPray')) + '</button>';
       html += '<div class="' + cls + '" style="--reveal-delay:' + Math.min(i * 40, 280) + 'ms">' +
         '<div><span class="prayer-name">' + t(r.key) + '</span>' + badge +
         (r.sub ? '<div class="prayer-sub">' + r.sub + '</div>' : '') + '</div>' +
-        '<span class="prayer-time">' + formatTime12h(r.minute) + '</span></div>';
+        '<div class="prayer-right"><span class="prayer-time">' + formatTime12h(r.minute) + '</span>' + guideBtn + '</div></div>';
     });
     $('timetable').innerHTML = html;
 
@@ -582,6 +717,61 @@
 
     var methodTitle = (METHOD_TITLES[schedule.appliedMethod] || METHOD_TITLES.BANGLADESH_KARACHI)[lang];
     $('methodNote').textContent = t('method') + ': ' + methodTitle + ' • ' + t('asrMethod') + ': ' + t('hanafi');
+
+    renderSidePanel();
+  }
+
+  // Desktop side panel (Fix 2): today's times at a glance + quick links.
+  // Rendered with the timetable (schedule + language changes); hidden on
+  // mobile via CSS. The side panel never re-renders per second.
+  function renderSidePanel() {
+    var panel = $('sidePanel');
+    if (!panel || !schedule) return;
+    $('sideTitle').textContent = t('sideToday');
+    $('sideHijri').textContent = $('hijriLine').textContent;
+    $('sideLinksTitle').textContent = t('quickLinks');
+    $('sideLinkQuran').textContent = t('dailyEyebrow');
+    $('sideLinkHadith').textContent = t('dailyHadithEyebrow');
+    $('sideLinkDua').textContent = t('duaListTitle');
+
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var nowSec = nowMin * 60 + now.getSeconds();
+    var next = NurPrayer.computeNextWaqt(nowSec, schedule, tomorrowFajr);
+    var current = NurPrayer.getCurrentWaqt(nowMin, schedule);
+    var html = '';
+    ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(function (k) {
+      var cls = 'side-time';
+      if (k === current) cls += ' is-current';
+      if (k === next.waqt && !next.isTomorrow) cls += ' is-next';
+      html += '<div class="' + cls + '"><span class="side-time-name">' + esc(t(k)) + '</span>' +
+        '<span class="side-time-val">' + esc(formatTime12h(schedule[k])) + '</span></div>';
+    });
+    $('sideTimes').innerHTML = html;
+  }
+
+  // Prayer guide modal (Fix 3).
+  function openPrayerGuide(key) {
+    var g = PRAYER_GUIDES[key];
+    if (!g) return;
+    $('guideTitle').textContent = t(key) + ' — ' + t('howToPray');
+    var steps = GUIDE_STEPS[lang] || GUIDE_STEPS.en;
+    var html = '<p class="guide-rakat"><span class="guide-label">' + esc(t('guideRakat')) + '</span> ' +
+      esc(t(key + 'Rakat')) + '</p>' +
+      '<p class="guide-label">' + esc(t('guideSteps')) + '</p>' +
+      '<ol class="guide-steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<p class="guide-label">' + esc(t('guideSurahs')) + '</p>' +
+      '<p class="guide-text">' + esc(g.surahs[lang] || g.surahs.en) + '</p>' +
+      '<p class="guide-label">' + esc(t('guideNote')) + '</p>' +
+      '<p class="guide-text">' + esc(g.note[lang] || g.note.en) + '</p>';
+    $('guideBody').innerHTML = html;
+    $('guideModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePrayerGuide() {
+    $('guideModal').hidden = true;
+    document.body.style.overflow = '';
   }
 
   function renderWaqtAndCountdown() {
@@ -622,8 +812,10 @@
     return digits(n) + ' ' + t(n === 1 ? 'ayahSingular' : 'ayahPlural');
   }
 
-  // One ayah block: Arabic + translation (+ optional source line).
-  // Reader entries use .number, catalog/expansion entries use .ayah.
+  // One ayah block: Arabic + translation (+ optional source line) +
+  // a recitation play button (Fix 1). Reader entries use .number,
+  // catalog/expansion entries use .ayah; the surah number comes from the
+  // entry itself or from opts.surah (surah reader).
   function ayahHtml(entry, opts) {
     opts = opts || {};
     var num = entry.ayah || entry.number;
@@ -635,6 +827,13 @@
       html += '<span class="q-trans-note">' + esc(t('translationEnglish')) + '</span>';
     }
     html += '</p>';
+    var sNum = entry.surah || opts.surah;
+    var aNum = entry.ayah || entry.number;
+    if (sNum && aNum) {
+      html += '<div class="q-audio-row"><button type="button" class="q-play-btn" data-surah="' + sNum +
+        '" data-ayah="' + aNum + '" data-key="s' + pad3(sNum) + 'a' + pad3(aNum) + '">' +
+        esc(t('playAudio')) + '</button></div>';
+    }
     if (opts.source) {
       html += '<p class="q-source">' + esc(opts.source) + '</p>';
     }
@@ -661,6 +860,7 @@
       html += ayahHtml(a, { isDaily: isDaily, source: isDaily ? NurQuran.sourceFor(entry, lang) : null });
     });
     $('dailyAyahs').innerHTML = html;
+    $('dailyReciter').textContent = t('quranReciter');
 
     var note = $('passageNote');
     if (dailyLength !== 1 && !passage.hasExpansion) {
@@ -697,8 +897,9 @@
     if (s.number === 2) { partial.textContent = t('partialSurah2'); partial.hidden = false; }
     else if (s.number === 67) { partial.textContent = t('partialSurah67'); partial.hidden = false; }
     else { partial.hidden = true; }
+    $('readerReciter').textContent = t('quranReciter');
     var html = '';
-    s.ayahs.forEach(function (a) { html += ayahHtml(a, {}); });
+    s.ayahs.forEach(function (a) { html += ayahHtml(a, { surah: s.number }); });
     $('readerAyahs').innerHTML = html;
   }
 
@@ -755,6 +956,7 @@
     renderDailyAyah();
     renderSurahList();
     renderQuranViews();
+    updateQuranPlayButtons();
   }
 
   function ensureQuran() {
@@ -1162,6 +1364,8 @@
 
   function playHadith(id, context) {
     if (!id) return;
+    // One audio at a time: stop any Quran recitation first.
+    if (quranAudio && quranPlayingKey) stopQuranAudio();
     var a = getAudio();
     if (audioPlayingId === id) {
       if (a.paused) {
@@ -1205,6 +1409,99 @@
     document.querySelectorAll('.speed-btn').forEach(function (btn) {
       btn.classList.toggle('active', parseFloat(btn.getAttribute('data-speed')) === speed);
     });
+  }
+
+  // ---- Quran audio (Fix 1) ---------------------------------------------------
+  // EveryAyah, Mishary Rashid Alafasy — same reciter as the Android app.
+  // One shared <audio> element; playing another ayah stops the current one,
+  // and Quran / hadith audio never play at the same time.
+
+  function getQuranAudio() {
+    if (!quranAudio) {
+      quranAudio = new Audio();
+      quranAudio.preload = 'none';
+      quranAudio.addEventListener('ended', function () {
+        quranPlayingKey = null;
+        updateQuranPlayButtons();
+      });
+      quranAudio.addEventListener('playing', updateQuranPlayButtons);
+      quranAudio.addEventListener('pause', updateQuranPlayButtons);
+      quranAudio.addEventListener('error', function () {
+        if (!quranPlayingKey) return;
+        quranPlayingKey = null;
+        updateQuranPlayButtons();
+        setQuranAudioStatus(t('audioComingSoon'));
+      });
+    }
+    return quranAudio;
+  }
+
+  function setQuranAudioStatus(msg) {
+    ['quranAudioStatus', 'readerAudioStatus'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+    });
+  }
+
+  function hideQuranAudioStatus() {
+    ['quranAudioStatus', 'readerAudioStatus'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.hidden = true;
+    });
+  }
+
+  function stopQuranAudio() {
+    if (!quranAudio) return;
+    quranAudio.pause();
+    quranAudio.removeAttribute('src');
+    quranAudio.load();
+    quranPlayingKey = null;
+    hideQuranAudioStatus();
+    updateQuranPlayButtons();
+  }
+
+  function updateQuranPlayButtons() {
+    document.querySelectorAll('.q-play-btn').forEach(function (btn) {
+      var isPlaying = quranAudio && quranPlayingKey === btn.getAttribute('data-key') && !quranAudio.paused;
+      btn.textContent = isPlaying ? t('pauseAudio') : t('playAudio');
+      btn.classList.toggle('playing', !!isPlaying);
+    });
+  }
+
+  function playQuranAyah(surah, ayah) {
+    surah = parseInt(surah, 10);
+    ayah = parseInt(ayah, 10);
+    if (!surah || !ayah) return;
+    var key = 's' + pad3(surah) + 'a' + pad3(ayah);
+    var a = getQuranAudio();
+    if (quranPlayingKey === key) {
+      if (a.paused) { a.play().catch(function () { /* error event handles it */ }); }
+      else { a.pause(); }
+      updateQuranPlayButtons();
+      return;
+    }
+    // One audio at a time: stop any hadith audio first.
+    if (audio && audioPlayingId) stopAudio();
+    stopQuranAudio();
+    hideQuranAudioStatus();
+    quranPlayingKey = key;
+    a.src = NurQuran.audioUrl(surah, ayah);
+    setQuranAudioStatus(t('audioLoading'));
+    a.play().then(function () {
+      hideQuranAudioStatus();
+      updateQuranPlayButtons();
+    }).catch(function () {
+      // The error event normally handles load failures; if play() rejected
+      // with a media error already set, reset the button state.
+      if (quranPlayingKey === key && a.error) {
+        quranPlayingKey = null;
+        updateQuranPlayButtons();
+        setQuranAudioStatus(t('audioComingSoon'));
+      }
+    });
+    updateQuranPlayButtons();
   }
 
   // Share exactly ONE hadith — the single-item rule.
@@ -1523,6 +1820,25 @@
     $('districtSelect').addEventListener('change', function (e) { setDistrict(e.target.value); });
     $('gpsBtn').addEventListener('click', useGps);
 
+    // Prayer guides (Fix 3) — delegation, timetable rows re-render.
+    $('timetable').addEventListener('click', function (e) {
+      var btn = e.target.closest('.guide-btn');
+      if (btn) openPrayerGuide(btn.getAttribute('data-prayer'));
+    });
+    $('guideCloseBtn').addEventListener('click', closePrayerGuide);
+    $('guideOverlay').addEventListener('click', closePrayerGuide);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('guideModal').hidden) closePrayerGuide();
+    });
+
+    // Side panel quick links (Fix 2).
+    $('sidePanel').addEventListener('click', function (e) {
+      var btn = e.target.closest('.side-link');
+      if (!btn) return;
+      switchTab(btn.getAttribute('data-goto'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     // Quran (Phase 2) events.
     document.querySelectorAll('.length-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1538,6 +1854,15 @@
     $('surahList').addEventListener('click', function (e) {
       var row = e.target.closest('.surah-row');
       if (row) openSurah(parseInt(row.getAttribute('data-surah'), 10));
+    });
+    // Quran audio (Fix 1) — delegation, ayah blocks re-render.
+    $('dailyAyahs').addEventListener('click', function (e) {
+      var btn = e.target.closest('.q-play-btn');
+      if (btn) playQuranAyah(btn.getAttribute('data-surah'), btn.getAttribute('data-ayah'));
+    });
+    $('readerAyahs').addEventListener('click', function (e) {
+      var btn = e.target.closest('.q-play-btn');
+      if (btn) playQuranAyah(btn.getAttribute('data-surah'), btn.getAttribute('data-ayah'));
     });
 
     // Hadith (Phase 3) events.
