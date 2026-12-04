@@ -14,7 +14,9 @@
 (function () {
   'use strict';
 
-  var DELAY_CAP = 400;
+  // Stagger delay is capped at 150ms in CSS (transition-delay), so keep the
+  // finish timer in step with it (was 400ms when the cap was 300ms).
+  var DELAY_CAP = 150;
 
   function delayOf(el) {
     var raw = el.style.getPropertyValue('--reveal-delay') || '';
