@@ -799,15 +799,13 @@ body {
   text-align: center;
 }
 
-.guide-fig-svg {
+.guide-fig-img {
+  display: block;
   width: 118px;
-  height: 118px;
-  color: var(--emerald-800);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--gold-100);
+  background: #f7f7f5;
 }
 
 .guide-fig-cap { margin: 2px 0 0; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
