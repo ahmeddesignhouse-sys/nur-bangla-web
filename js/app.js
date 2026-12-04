@@ -137,6 +137,7 @@
       guideGender: 'পুরুষ / মহিলা',
       guideForWomen: 'মহিলাদের জন্য',
       pos_qiyam: 'দাঁড়ানো (কিয়াম)',
+      pos_takbir: 'তাকবীর',
       pos_ruku: 'রুকু',
       pos_qawmah: 'কওমা',
       pos_sujud: 'সিজদা',
@@ -265,6 +266,7 @@
       guideGender: 'Man / Woman',
       guideForWomen: 'For women',
       pos_qiyam: 'Standing (Qiyam)',
+      pos_takbir: 'Takbir',
       pos_ruku: 'Ruku (bowing)',
       pos_qawmah: 'Qawmah (standing up)',
       pos_sujud: 'Sujud (prostration)',
@@ -393,6 +395,7 @@
       guideGender: 'पुरुष / महिला',
       guideForWomen: 'महिलाओं के लिए',
       pos_qiyam: 'खड़ा होना (क़ियाम)',
+      pos_takbir: 'तकबीर',
       pos_ruku: 'रुकू',
       pos_qawmah: 'क़ौमा',
       pos_sujud: 'सजदा',
@@ -525,7 +528,7 @@
   // `woman` is shown only when the woman illustrations are selected.
   var GUIDE_LESSON = [
     {
-      pos: 'qiyam',
+      pos: 'takbir',
       title: { bn: 'তাকবীর — হাত বাঁধা', en: 'Takbir — folding the hands', hi: 'तकबीर — हाथ बाँधना' },
       body: { bn: 'কিবলার দিকে সোজা হয়ে দাঁড়ান। দুই হাত কান পর্যন্ত তুলে বলুন "আল্লাহু আকবার"। তারপর ডান হাত বাম হাতের উপর রেখে নাভির নিচে বাঁধুন। চোখ সিজদার জায়গার দিকে রাখুন।', en: 'Stand straight facing the Qibla. Raise both hands to your ears and say "Allahu Akbar". Then place your right hand over your left hand and fold them below the navel. Keep your eyes on the spot where you will prostrate.', hi: 'क़िबला की ओर सीधे खड़े हों। दोनों हाथ कानों तक उठाकर "अल्लाहु अकबर" कहें। फिर दायाँ हाथ बाएँ हाथ पर रखकर नाभि के नीचे बाँधें। नज़र सजदे की जगह पर रखें।' },
       say: ['takbir'],
@@ -684,43 +687,17 @@
     }
   };
 
-  // ---- Prayer-position line art (hand-coded inline SVG, no faces) --------
-  // Side view, figure faces left, ground line at y=106. `man` shows the
-  // Hanafi male form; `woman` shows the female form (hijab arc, robe,
-  // arms close to the body, less bend in ruku, body close to the ground
-  // in sujud, legs folded to the right when sitting).
-  var GUIDE_SVGS = {
-    qiyam: {
-      man: '<circle cx="60" cy="15" r="8"/><line x1="60" y1="23" x2="60" y2="60"/><path d="M60 30 L57 49 L73 49"/><path d="M60 30 L63 49 L47 49"/><line x1="60" y1="60" x2="54" y2="104"/><line x1="60" y1="60" x2="66" y2="104"/><line x1="54" y1="104" x2="46" y2="104"/><line x1="66" y1="104" x2="58" y2="104"/>',
-      woman: '<circle cx="60" cy="15" r="8"/><path d="M50 18 Q47 3 60 3 Q73 3 70 18"/><path d="M52 28 L48 104"/><path d="M68 28 L72 104"/><line x1="48" y1="104" x2="72" y2="104"/><path d="M56 32 L60 44 L72 42"/><path d="M64 32 L60 44 L48 42"/>'
-    },
-    ruku: {
-      man: '<circle cx="28" cy="50" r="8"/><line x1="36" y1="54" x2="80" y2="52"/><line x1="80" y1="52" x2="76" y2="104"/><line x1="80" y1="52" x2="88" y2="104"/><line x1="76" y1="104" x2="68" y2="104"/><line x1="88" y1="104" x2="80" y2="104"/><line x1="40" y1="54" x2="70" y2="84"/><line x1="70" y1="84" x2="76" y2="88"/>',
-      woman: '<circle cx="34" cy="42" r="8"/><path d="M25 45 Q22 30 34 30 Q46 30 43 45"/><line x1="42" y1="47" x2="74" y2="72"/><line x1="74" y1="72" x2="78" y2="104"/><line x1="74" y1="72" x2="70" y2="104"/><line x1="78" y1="104" x2="70" y2="104"/><line x1="70" y1="104" x2="62" y2="104"/><line x1="44" y1="49" x2="68" y2="80"/>'
-    },
-    qawmah: {
-      man: '<circle cx="60" cy="15" r="8"/><line x1="60" y1="23" x2="60" y2="60"/><line x1="60" y1="30" x2="53" y2="58"/><line x1="60" y1="30" x2="67" y2="58"/><line x1="60" y1="60" x2="54" y2="104"/><line x1="60" y1="60" x2="66" y2="104"/><line x1="54" y1="104" x2="46" y2="104"/><line x1="66" y1="104" x2="58" y2="104"/>',
-      woman: '<circle cx="60" cy="15" r="8"/><path d="M50 18 Q47 3 60 3 Q73 3 70 18"/><path d="M52 28 L48 104"/><path d="M68 28 L72 104"/><line x1="48" y1="104" x2="72" y2="104"/><line x1="55" y1="32" x2="51" y2="58"/><line x1="65" y1="32" x2="69" y2="58"/>'
-    },
-    sujud: {
-      man: '<circle cx="24" cy="97" r="8"/><line x1="32" y1="92" x2="66" y2="72"/><line x1="40" y1="88" x2="54" y2="100"/><line x1="66" y1="72" x2="70" y2="98"/><line x1="70" y1="98" x2="82" y2="96"/><line x1="82" y1="96" x2="82" y2="84"/>',
-      woman: '<circle cx="26" cy="97" r="8"/><path d="M17 99 Q14 84 26 84 Q38 84 35 99"/><line x1="34" y1="94" x2="72" y2="88"/><line x1="38" y1="92" x2="60" y2="100"/><line x1="72" y1="88" x2="76" y2="102"/><line x1="76" y1="102" x2="88" y2="102"/>'
-    },
-    jalsa: {
-      man: '<circle cx="62" cy="40" r="8"/><line x1="62" y1="48" x2="62" y2="84"/><path d="M62 84 L52 100 L72 102"/><line x1="70" y1="88" x2="74" y2="102"/><line x1="74" y1="102" x2="74" y2="92"/><line x1="62" y1="54" x2="54" y2="80"/><line x1="62" y1="54" x2="70" y2="80"/>',
-      woman: '<circle cx="56" cy="40" r="8"/><path d="M46 43 Q43 28 56 28 Q69 28 66 43"/><line x1="56" y1="48" x2="56" y2="84"/><path d="M56 84 L78 94 L94 98"/><line x1="56" y1="54" x2="66" y2="82"/><line x1="56" y1="54" x2="72" y2="82"/>'
-    },
-    tashahhud: {
-      man: '<circle cx="62" cy="40" r="8"/><line x1="62" y1="48" x2="62" y2="84"/><path d="M62 84 L52 100 L72 102"/><line x1="70" y1="88" x2="74" y2="102"/><line x1="74" y1="102" x2="74" y2="92"/><line x1="62" y1="54" x2="54" y2="80"/><line x1="62" y1="54" x2="70" y2="80"/><line x1="70" y1="80" x2="77" y2="68"/>',
-      woman: '<circle cx="56" cy="40" r="8"/><path d="M46 43 Q43 28 56 28 Q69 28 66 43"/><line x1="56" y1="48" x2="56" y2="84"/><path d="M56 84 L78 94 L94 98"/><line x1="56" y1="54" x2="66" y2="82"/><line x1="56" y1="54" x2="72" y2="82"/><line x1="72" y1="82" x2="79" y2="70"/>'
-    }
-  };
-
-  function guideSvg(pos, gender) {
-    var inner = (GUIDE_SVGS[pos] && GUIDE_SVGS[pos][gender]) || '';
-    if (!inner) return '';
-    return '<svg class="guide-fig-svg" viewBox="0 0 120 120" data-pos="' + pos + '" data-gender="' + gender + '" role="img" aria-label="' + esc(pos) + '">' +
-      inner + '<line x1="10" y1="106" x2="110" y2="106" stroke-width="2" opacity="0.45"/></svg>';
+  // ---- Prayer-position illustrations (generated images) --------------
+  // One clear coloured illustration per position x gender, in the same
+  // flat style as the reference poster (modest figure on a pink prayer
+  // mat, side view, minimal facial detail). Files live in
+  // images/prayer-steps/<pos>-<gender>.jpg. The `woman` versions show
+  // the Hanafi female form (hands on chest, less bend in ruku, body
+  // close to the ground in sujud, legs folded to the right when sitting).
+  function guideImg(pos, gender) {
+    if (!pos) return '';
+    var src = 'images/prayer-steps/' + pos + '-' + gender + '.jpg';
+    return '<img class="guide-fig-img" src="' + src + '" data-pos="' + pos + '" data-gender="' + gender + '" alt="' + esc(pos) + '" loading="lazy">';
   }
 
   var METHOD_TITLES = {
@@ -1068,7 +1045,7 @@
         '<div class="guide-step-head"><span class="guide-step-num">' + digits(i + 1) + '</span>' +
         '<h3 class="guide-step-title">' + esc(st.title[L] || st.title.en) + '</h3></div>';
       if (st.pos) {
-        html += '<div class="guide-fig">' + guideSvg(st.pos, guideGender) +
+        html += '<div class="guide-fig">' + guideImg(st.pos, guideGender) +
           '<p class="guide-fig-cap">' + esc(t('pos_' + st.pos)) + '</p></div>';
       }
       html += '<p class="guide-text">' + esc(st.body[L] || st.body.en) + '</p>';
