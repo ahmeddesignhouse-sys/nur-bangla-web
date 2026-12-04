@@ -72,37 +72,42 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.55;
+  /* 16px blur (was 60px, then 24px): the orb now has a clearly visible
+     coloured body, not a faint wash — on the pale cream background only a
+     saturated colour reads as a moving shape at a glance. */
+  filter: blur(16px);
+  opacity: 0.85;
   animation: floaty 14s ease-in-out infinite;
 }
 
 .orb-1 {
-  width: 280px; height: 280px;
-  top: -70px; right: -60px;
-  background: radial-gradient(circle, #f0d98a, rgba(240, 217, 138, 0));
+  width: 340px; height: 340px;
+  top: -80px; right: -70px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.95) 0%, rgba(212, 175, 55, 0.6) 35%, rgba(212, 175, 55, 0.18) 60%, rgba(212, 175, 55, 0) 75%);
 }
 
 .orb-2 {
-  width: 320px; height: 320px;
-  top: 38%; left: -130px;
-  background: radial-gradient(circle, #9fe8c8, rgba(159, 232, 200, 0));
+  width: 440px; height: 440px;
+  top: 38%; left: -170px;
+  background: radial-gradient(circle, rgba(26, 158, 114, 0.9) 0%, rgba(26, 158, 114, 0.55) 35%, rgba(26, 158, 114, 0.16) 60%, rgba(26, 158, 114, 0) 75%);
   animation-delay: -5s;
   animation-duration: 18s;
 }
 
 .orb-3 {
-  width: 240px; height: 240px;
-  bottom: -60px; right: 12%;
-  background: radial-gradient(circle, #f7e9bd, rgba(247, 233, 189, 0));
+  width: 300px; height: 300px;
+  bottom: -70px; right: 12%;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.9) 0%, rgba(201, 162, 39, 0.5) 35%, rgba(201, 162, 39, 0.15) 60%, rgba(201, 162, 39, 0) 75%);
   animation-delay: -9s;
   animation-duration: 16s;
 }
 
+/* Large drift (was ~24px): the orbs travel ~90px per half-cycle, so two
+   screenshots seconds apart clearly show the background has moved. */
 @keyframes floaty {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(24px, -30px) scale(1.08); }
-  66% { transform: translate(-18px, 22px) scale(0.95); }
+  33% { transform: translate(90px, -70px) scale(1.12); }
+  66% { transform: translate(-70px, 60px) scale(0.94); }
 }
 
 .app-header, .tab-bar, .content, .app-footer { position: relative; z-index: 1; }
@@ -1996,14 +2001,20 @@ body {
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  /* 32px slide (was 24px): the entrance is unmistakable when a row scrolls
+     into view, not a gentle nudge that a screenshot can miss. */
+  transform: translateY(32px);
   transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+  /* Stagger capped at 150ms (was up to 300ms inline): rows far down a long
+     list used to wait so long that the reveal finished before anyone could
+     see it start. The cascade still reads the per-row --reveal-delay, but
+     never waits longer than 150ms for it. */
+  transition-delay: min(var(--reveal-delay, 0ms), 150ms);
 }
 
-.reveal-left { transform: translateX(-28px); }
-.reveal-right { transform: translateX(28px); }
-.reveal-scale { transform: scale(0.96); }
+.reveal-left { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.reveal-scale { transform: scale(0.94); }
 
 .reveal.in-view {
   opacity: 1;
