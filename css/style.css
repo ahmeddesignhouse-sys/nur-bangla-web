@@ -1610,6 +1610,40 @@ body {
   .tab-bar { width: calc(100% - 32px); }
 }
 
+/* ---------- Scroll reveal (IntersectionObserver, js/reveal.js) ----------
+   Elements with .reveal start hidden and animate in when they scroll into
+   view (once). Variants slide from the sides or scale up; stagger via the
+   --reveal-delay custom property (set inline, capped ~300ms).
+   Reveal owns the entrance: the load-time rise animation is switched off
+   on .reveal elements so they never double-animate. */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-left { transform: translateX(-28px); }
+.reveal-right { transform: translateX(28px); }
+.reveal-scale { transform: scale(0.96); }
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+.tab-panel > *.reveal { animation: none; }
+.prayer-row.reveal { animation: none; }
+
+/* Once revealed, drop the stagger delay (and restore snappy hovers) so
+   later interactions are never delayed. reveal.js adds .revealed and
+   removes --reveal-delay after the entrance finishes. */
+.reveal.revealed {
+  transition: opacity 0.6s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition-delay: 0ms;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1619,4 +1653,10 @@ body {
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+  /* No scroll hiding at all: everything is visible immediately. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
