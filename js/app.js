@@ -565,12 +565,12 @@
     var current = NurPrayer.getCurrentWaqt(nowMin, schedule);
 
     var html = '';
-    rows.forEach(function (r) {
-      var cls = 'prayer-row';
+    rows.forEach(function (r, i) {
+      var cls = 'prayer-row reveal';
       var badge = '';
       if (r.key === next.waqt && !next.isTomorrow) { cls += ' is-next'; badge = '<span class="prayer-badge">▸ ' + t('nextPrayer') + '</span>'; }
       if (r.key === current) { cls += ' is-current'; }
-      html += '<div class="' + cls + '">' +
+      html += '<div class="' + cls + '" style="--reveal-delay:' + Math.min(i * 40, 280) + 'ms">' +
         '<div><span class="prayer-name">' + t(r.key) + '</span>' + badge +
         (r.sub ? '<div class="prayer-sub">' + r.sub + '</div>' : '') + '</div>' +
         '<span class="prayer-time">' + formatTime12h(r.minute) + '</span></div>';
@@ -628,7 +628,7 @@
     opts = opts || {};
     var num = entry.ayah || entry.number;
     var tr = NurQuran.translationFor(entry, lang);
-    var html = '<div class="q-ayah' + (opts.isDaily ? ' is-daily' : '') + '">' +
+    var html = '<div class="q-ayah reveal' + (opts.isDaily ? ' is-daily' : '') + '">' +
       '<p class="q-arabic" dir="rtl" lang="ar">' + esc(entry.arabic) + '</p>' +
       '<p class="q-trans"><span class="q-ayah-num">' + digits(num) + '</span>' + esc(tr.text);
     if (tr.fallback) {
@@ -676,8 +676,8 @@
 
   function renderSurahList() {
     var html = '';
-    NurQuran.surahs().forEach(function (s) {
-      html += '<button type="button" class="surah-row" data-surah="' + s.number + '">' +
+    NurQuran.surahs().forEach(function (s, i) {
+      html += '<button type="button" class="surah-row reveal" style="--reveal-delay:' + Math.min(i * 40, 300) + 'ms" data-surah="' + s.number + '">' +
         '<span class="surah-num">' + digits(s.number) + '</span>' +
         '<span class="surah-names"><span class="surah-name">' + esc(NurQuran.surahName(s, lang)) + '</span>' +
         '<span class="surah-meta">' + esc(NurQuran.revelationType(s, lang)) + ' • ' + esc(countAyahs(s.ayahs.length)) + '</span></span>' +
@@ -869,10 +869,10 @@
   // Full hadith block: Arabic + translation in the SELECTED language only
   // (same rule as the Android v1.19 reading view) + narrator + source.
   function hadithFullHtml(entry) {
-    return '<p class="h-arabic" dir="rtl" lang="ar">' + esc(entry.arabic) + '</p>' +
-      '<p class="h-trans">' + esc(NurHadith.translationFor(entry, lang)) + '</p>' +
-      '<p class="h-narrator">' + esc(NurHadith.narratorFor(entry, lang)) + '</p>' +
-      '<p class="h-source">' + esc(NurHadith.sourceFor(entry, lang)) + '</p>';
+    return '<p class="h-arabic reveal" dir="rtl" lang="ar">' + esc(entry.arabic) + '</p>' +
+      '<p class="h-trans reveal" style="--reveal-delay:80ms">' + esc(NurHadith.translationFor(entry, lang)) + '</p>' +
+      '<p class="h-narrator reveal" style="--reveal-delay:160ms">' + esc(NurHadith.narratorFor(entry, lang)) + '</p>' +
+      '<p class="h-source reveal" style="--reveal-delay:240ms">' + esc(NurHadith.sourceFor(entry, lang)) + '</p>';
   }
 
   function snippet(text, maxLen) {
@@ -880,9 +880,9 @@
     return s.length > maxLen ? s.slice(0, maxLen) + '…' : s;
   }
 
-  function hadithRowHtml(entry) {
+  function hadithRowHtml(entry, i) {
     var pos = hadithPos[entry.id] || { num: 0 };
-    return '<button type="button" class="hadith-row" data-hadith="' + esc(entry.id) + '">' +
+    return '<button type="button" class="hadith-row reveal" style="--reveal-delay:' + Math.min((i || 0) * 40, 300) + 'ms" data-hadith="' + esc(entry.id) + '">' +
       '<span class="hadith-row-num">' + digits(pos.num) + '</span>' +
       '<span class="hadith-row-source">' + esc(NurHadith.sourceFor(entry, lang)) + '</span>' +
       '<p class="hadith-row-snippet">' + esc(snippet(NurHadith.translationFor(entry, lang), 140)) + '</p></button>';
@@ -914,8 +914,8 @@
 
   function renderBookList() {
     var html = '';
-    NurHadith.books().forEach(function (b) {
-      html += '<button type="button" class="book-row" data-book="' + esc(b.key) + '">' +
+    NurHadith.books().forEach(function (b, i) {
+      html += '<button type="button" class="book-row reveal" style="--reveal-delay:' + Math.min(i * 40, 300) + 'ms" data-book="' + esc(b.key) + '">' +
         '<span class="book-icon" aria-hidden="true">📖</span>' +
         '<span class="book-names"><span class="book-name">' + esc(NurHadith.bookName(b, lang)) + '</span>' +
         '<span class="book-meta">' + esc(countHadiths(b.count)) + '</span></span>' +
@@ -977,7 +977,7 @@
     $('bookReaderMeta').textContent = countHadiths(b.count);
     var html = '';
     b.hadiths.forEach(function (h, i) {
-      html += '<div class="br-item">' +
+      html += '<div class="br-item reveal" style="--reveal-delay:' + Math.min(i * 40, 300) + 'ms">' +
         '<p class="br-head">' + esc(bookLabel) + ' • ' +
         esc(template('hadithNumber', { n: digits(i + 1) })) + '</p>' +
         '<p class="br-text">' + esc(NurHadith.translationFor(h, lang)) + '</p>' +
@@ -1244,8 +1244,8 @@
     return digits(n) + ' ' + t(n === 1 ? 'duaSingular' : 'duaPlural');
   }
 
-  function duaRowHtml(entry) {
-    return '<button type="button" class="dua-row" data-dua="' + esc(entry.id) + '">' +
+  function duaRowHtml(entry, i) {
+    return '<button type="button" class="dua-row reveal" style="--reveal-delay:' + Math.min((i || 0) * 40, 300) + 'ms" data-dua="' + esc(entry.id) + '">' +
       '<span class="dua-row-title">' + esc(NurDua.titleFor(entry, lang)) + '</span>' +
       '<span class="dua-row-snippet">' + esc(snippet(NurDua.meaningFor(entry, lang), 110)) + '</span></button>';
   }
@@ -1289,28 +1289,29 @@
   // transliteration -> arabic -> when/how -> reference.
   function duaDetailHtml(entry) {
     var html = '';
-    NurDua.detailSections(entry, lang).forEach(function (key) {
+    NurDua.detailSections(entry, lang).forEach(function (key, si) {
+      var dly = ' style="--reveal-delay:' + Math.min(si * 80, 400) + 'ms"';
       if (key === 'heading') {
-        html += '<h2 class="d-title">' + esc(NurDua.titleFor(entry, lang)) + '</h2>';
+        html += '<h2 class="d-title reveal"' + dly + '>' + esc(NurDua.titleFor(entry, lang)) + '</h2>';
       } else if (key === 'benefit') {
-        html += '<div class="d-section"><p class="d-label">' + esc(t('benefitLabel')) + '</p>' +
+        html += '<div class="d-section reveal"' + dly + '><p class="d-label">' + esc(t('benefitLabel')) + '</p>' +
           '<p class="d-benefit">' + esc(NurDua.benefitFor(entry, lang)) + '</p></div>';
       } else if (key === 'translation') {
-        html += '<div class="d-section"><p class="d-label">' + esc(t('translationLabel')) + '</p>' +
+        html += '<div class="d-section reveal"' + dly + '><p class="d-label">' + esc(t('translationLabel')) + '</p>' +
           '<p class="d-trans">' + esc(NurDua.meaningFor(entry, lang)) + '</p></div>';
       } else if (key === 'transliteration') {
-        html += '<div class="d-section"><p class="d-label">' + esc(t('transliterationLabel')) + '</p>' +
+        html += '<div class="d-section reveal"' + dly + '><p class="d-label">' + esc(t('transliterationLabel')) + '</p>' +
           '<p class="d-translit">' + esc(NurDua.transliterationFor(entry, lang)) + '</p></div>';
       } else if (key === 'arabic') {
-        html += '<div class="d-section"><p class="d-label">' + esc(t('arabicLabel')) + '</p>' +
+        html += '<div class="d-section reveal"' + dly + '><p class="d-label">' + esc(t('arabicLabel')) + '</p>' +
           '<p class="d-arabic" dir="rtl" lang="ar">' + esc(entry.arabic) + '</p></div>';
       } else if (key === 'whenhow') {
-        html += '<div class="d-section"><p class="d-label">' + esc(t('whenLabel')) + '</p>' +
+        html += '<div class="d-section reveal"' + dly + '><p class="d-label">' + esc(t('whenLabel')) + '</p>' +
           '<p class="d-whenhow">' + esc(NurDua.whenFor(entry, lang)) + '</p>' +
           '<p class="d-label">' + esc(t('howLabel')) + '</p>' +
           '<p class="d-whenhow">' + esc(NurDua.howFor(entry, lang)) + '</p></div>';
       } else if (key === 'reference') {
-        html += '<p class="d-reference">' + esc(t('referenceLabel')) + ': ' +
+        html += '<p class="d-reference reveal"' + dly + '>' + esc(t('referenceLabel')) + ': ' +
           esc(NurDua.referenceFor(entry, lang)) + '</p>';
       }
     });
