@@ -1634,7 +1634,12 @@ body {
 }
 
 .tab-panel > *.reveal { animation: none; }
-.prayer-row.reveal { animation: none; }
+.prayer-row.reveal,
+.surah-row.reveal,
+.book-row.reveal,
+.hadith-row.reveal,
+.dua-row.reveal,
+.br-item.reveal { animation: none; }
 
 /* Once revealed, drop the stagger delay (and restore snappy hovers) so
    later interactions are never delayed. reveal.js adds .revealed and
