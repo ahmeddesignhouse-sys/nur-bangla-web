@@ -70,6 +70,21 @@
     };
   }
 
+  // ---- Quran audio (EveryAyah, Mishary Rashid Alafasy) --------------------
+  // Same reciter as the Android app's Quran Audio. File pattern verified
+  // live (HTTP 200, audio/mpeg): {surah:03d}{ayah:03d}.mp3, e.g. 049003.mp3
+  // is Surah 49, Ayah 3. Only the 18 bundled surahs have reader content.
+  var EVERYAYAH_BASE = 'https://everyayah.com/data/Alafasy_128kbps/';
+
+  function pad3(n) {
+    n = parseInt(n, 10);
+    return ('00' + n).slice(-3);
+  }
+
+  function audioUrl(surah, ayah) {
+    return EVERYAYAH_BASE + pad3(surah) + pad3(ayah) + '.mp3';
+  }
+
   // "Quran — Surah Al-Jumu'a 62:9" -> { surah: 62, ayah: 9 }
   function parseRef(sourceEn) {
     var m = /(\d+)\s*:\s*(\d+)\s*$/.exec(sourceEn || '');
@@ -270,6 +285,7 @@
     dailyAyah: dailyAyah,
     passageFor: passageFor,
     parseRef: parseRef,
+    audioUrl: audioUrl,
     surahName: surahName,
     revelationType: revelationType,
     translationFor: translationFor,
