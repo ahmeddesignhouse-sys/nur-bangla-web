@@ -575,7 +575,7 @@
       woman: { bn: 'মহিলারা দুই পা ডান দিকে ভাঁজ করে বসবেন।', en: 'Women sit with both legs folded to the right side.', hi: 'महिलाएँ दोनों पैर दाईं ओर मोड़कर बैठें।' }
     },
     {
-      pos: 'tashahhud',
+      pos: 'qiyam',
       title: { bn: 'দ্বিতীয় রাকাত ও বসা', en: 'Second rakat and sitting', hi: 'दूसरी रकअत और बैठना' },
       body: { bn: 'দ্বিতীয় সিজদা শেষে "আল্লাহু আকবার" বলে সোজা হয়ে দাঁড়ান — এটাই দ্বিতীয় রাকাত। আবার সূরা ফাতিহা ও একটি সূরা পড়ুন, তারপর রুকু, কওমা ও দুই সিজদা করুন। তারপর বসুন: প্রতি ২ রাকাত পর বসে তাশাহহুদ পড়তে হয়। ২ রাকাতের নামাজে এটাই শেষ বসা; ৩ বা ৪ রাকাতের নামাজে এটি মাঝের বসা — এখানে শুধু তাশাহহুদ পড়ে আবার দাঁড়ান।', en: 'After the second sujud, say "Allahu Akbar" and stand up — this is the second rakat. Recite Surah Al-Fatiha and a surah again, then ruku, qawmah and two sujuds. Then sit down: after every 2 rakats you sit for Tashahhud. In a 2-rakat prayer this is the final sitting; in a 3- or 4-rakat prayer it is the middle sitting — recite only Tashahhud here, then stand up again.', hi: 'दूसरे सजदे के बाद "अल्लाहु अकबर" कहकर सीधे खड़े हों — यही दूसरी रकअत है। फिर सूरह फ़ातिहा और एक सूरह पढ़ें, फिर रुकू, क़ौमा और दो सजदे करें। फिर बैठें: हर २ रकअत के बाद तशह्हुद के लिए बैठना होता है। २ रकअत की नमाज़ में यही आख़िरी बैठना है; ३ या ४ रकअत की नमाज़ में यह बीच का बैठना है — यहाँ सिर्फ़ तशह्हुद पढ़कर फिर खड़े हों।' },
       note: { bn: 'মনে রাখবেন: ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।', en: 'Remember: in the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.', hi: 'याद रखें: फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।' },
