@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nur Bangla — prayer times, Quran, Hadith and Dua. নূর বাংলা — নামাজের সময়, কুরআন, হাদিস ও দোয়া।">
+<title>নূর বাংলা | Nur Bangla</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">☪</div>
+      <div class="brand-text">
+        <h1>নূর বাংলা <span class="brand-en">/ Nur Bangla</span></h1>
+        <p class="hijri-line" id="hijriLine">…</p>
+        <p class="gregorian-line" id="gregorianLine">…</p>
+      </div>
+    </div>
+    <div class="lang-picker" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-bar" role="tablist" aria-label="Sections">
+  <button type="button" class="tab-btn active" data-tab="prayer" role="tab" aria-selected="true" id="tabPrayer">নামাজ</button>
+  <button type="button" class="tab-btn" data-tab="quran" role="tab" aria-selected="false" id="tabQuran">কুরআন</button>
+  <button type="button" class="tab-btn" data-tab="hadith" role="tab" aria-selected="false" id="tabHadith">হাদিস</button>
+  <button type="button" class="tab-btn" data-tab="dua" role="tab" aria-selected="false" id="tabDua">দোয়া</button>
+</nav>
+
+<main class="content">
+  <!-- Prayer tab -->
+  <section id="panel-prayer" class="tab-panel" role="tabpanel" aria-labelledby="tabPrayer">
+    <div class="location-card">
+      <label class="field-label" for="districtSelect" id="districtLabel">জেলা</label>
+      <select id="districtSelect" class="district-select"></select>
+      <button type="button" id="gpsBtn" class="gps-btn">📍 <span id="gpsBtnText">Use my location (GPS)</span></button>
+      <p class="location-note" id="locationNote"></p>
+      <p class="gps-error" id="gpsError" hidden></p>
+    </div>
+
+    <div class="waqt-card" id="waqtCard">
+      <p class="waqt-label" id="waqtLabel">—</p>
+      <p class="waqt-name" id="waqtName">—</p>
+      <p class="waqt-until" id="waqtUntil"></p>
+    </div>
+
+    <div class="countdown-card" id="countdownCard">
+      <p class="countdown-label" id="nextLabel">—</p>
+      <p class="countdown-time" id="countdownTime">—</p>
+    </div>
+
+    <h2 class="section-title" id="timetableTitle">আজকের নামাজের সময়</h2>
+    <div class="timetable" id="timetable"></div>
+
+    <div class="sehri-iftar">
+      <div class="sehri-card">
+        <p class="si-label" id="sehriLabel">সেহরির শেষ সময়</p>
+        <p class="si-time" id="sehriTime">—</p>
+      </div>
+      <div class="iftar-card">
+        <p class="si-label" id="iftarLabel">ইফতার</p>
+        <p class="si-time" id="iftarTime">—</p>
+      </div>
+    </div>
+
+    <p class="method-note" id="methodNote"></p>
+  </section>
+
+  <!-- Quran tab (Phase 2) -->
+  <section id="panel-quran" class="tab-panel quran-panel qfs-3" role="tabpanel" aria-labelledby="tabQuran" hidden>
+    <div id="quranLoading" class="quran-loading" hidden></div>
+    <div id="quranError" class="quran-error" hidden></div>
+
+    <div id="quranContent" hidden>
+      <!-- Daily Ayah -->
+      <div class="daily-ayah-card">
+        <p class="daily-eyebrow" id="dailyEyebrow"></p>
+        <h2 class="daily-title" id="dailyTitle"></h2>
+        <div class="length-row">
+          <span class="length-label" id="lengthLabel"></span>
+          <div class="length-btns" role="group" id="lengthBtns">
+            <button type="button" class="length-btn" data-length="1">1</button>
+            <button type="button" class="length-btn" data-length="3">3</button>
+            <button type="button" class="length-btn" data-length="5">5</button>
+            <button type="button" class="length-btn" data-length="full" id="lengthFullBtn"></button>
+          </div>
+        </div>
+        <div id="dailyAyahs"></div>
+        <p class="passage-note" id="passageNote" hidden></p>
+        <button type="button" class="share-btn" id="shareAyahBtn">📤 <span id="shareAyahText"></span></button>
+        <p class="share-feedback" id="shareFeedback" hidden></p>
+      </div>
+
+      <!-- Surah list -->
+      <div id="quranListView">
+        <h2 class="section-title" id="quranListTitle"></h2>
+        <p class="quran-note" id="quranListNote"></p>
+        <div class="surah-list" id="surahList"></div>
+      </div>
+
+      <!-- Surah reader -->
+      <div id="quranReaderView" hidden>
+        <button type="button" class="back-btn" id="quranBackBtn"></button>
+        <div class="reader-header">
+          <p class="reader-arabic-name" id="readerArabicName" dir="rtl" lang="ar"></p>
+          <h2 class="reader-name" id="readerName"></h2>
+          <p class="reader-meta" id="readerMeta"></p>
+          <p class="reader-partial" id="readerPartial" hidden></p>
+        </div>
+        <div class="font-row">
+          <span class="font-label" id="fontLabel"></span>
+          <div class="font-btns" role="group" id="fontBtns" aria-label="Font size">
+            <button type="button" class="font-btn" data-size="1" style="font-size:0.85rem">A</button>
+            <button type="button" class="font-btn" data-size="2" style="font-size:1rem">A</button>
+            <button type="button" class="font-btn" data-size="3" style="font-size:1.15rem">A</button>
+            <button type="button" class="font-btn" data-size="4" style="font-size:1.3rem">A</button>
+            <button type="button" class="font-btn" data-size="5" style="font-size:1.5rem">A</button>
+          </div>
+        </div>
+        <div id="readerAyahs"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Hadith tab (Phase 3) -->
+  <section id="panel-hadith" class="tab-panel hadith-panel hfs-3" role="tabpanel" aria-labelledby="tabHadith" hidden>
+    <div id="hadithLoading" class="quran-loading" hidden></div>
+    <div id="hadithError" class="quran-error" hidden></div>
+
+    <div id="hadithContent" hidden>
+      <!-- Daily Hadith -->
+      <div class="daily-hadith-card">
+        <p class="daily-eyebrow" id="dailyHadithEyebrow"></p>
+        <h2 class="daily-title" id="dailyHadithTitle"></h2>
+        <div id="dailyHadithBody"></div>
+        <div class="audio-row">
+          <button type="button" class="play-btn" id="dailyPlayBtn"></button>
+          <div class="speed-btns" role="group" id="dailySpeedBtns" aria-label="Speed">
+            <button type="button" class="speed-btn" data-speed="0.75">0.75×</button>
+            <button type="button" class="speed-btn" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="1.25">1.25×</button>
+            <button type="button" class="speed-btn" data-speed="1.5">1.5×</button>
+          </div>
+        </div>
+        <p class="audio-status" id="dailyAudioStatus" hidden></p>
+        <button type="button" class="share-btn" id="shareHadithBtn">📤 <span id="shareHadithText"></span></button>
+        <p class="share-feedback" id="hadithShareFeedback" hidden></p>
+      </div>
+
+      <!-- Library view -->
+      <div id="hadithLibraryView">
+        <h2 class="section-title" id="hadithLibraryTitle"></h2>
+        <p class="quran-note" id="hadithLibraryNote"></p>
+        <div class="search-row">
+          <input type="search" id="hadithSearch" class="hadith-search" autocomplete="off">
+        </div>
+        <div class="topic-chips" id="topicChips"></div>
+        <div id="hadithBookListWrap">
+          <div class="book-list" id="bookList"></div>
+        </div>
+        <div id="hadithSearchResults" hidden>
+          <h3 class="section-title" id="searchResultsTitle"></h3>
+          <div class="hadith-list" id="searchResultsList"></div>
+          <p class="no-results" id="noResultsText" hidden></p>
+        </div>
+      </div>
+
+      <!-- Book view -->
+      <div id="hadithBookView" hidden>
+        <button type="button" class="back-btn" id="hadithBookBackBtn"></button>
+        <div class="reader-header">
+          <h2 class="reader-name" id="bookViewName"></h2>
+          <p class="reader-meta" id="bookViewMeta"></p>
+          <button type="button" class="read-book-btn" id="readBookBtn"></button>
+        </div>
+        <div class="hadith-list" id="bookHadithList"></div>
+      </div>
+
+      <!-- Reading view (one hadith, full text) -->
+      <div id="hadithReaderView" hidden>
+        <button type="button" class="back-btn" id="hadithReaderBackBtn"></button>
+        <div id="hadithReaderBody"></div>
+        <div class="audio-row">
+          <button type="button" class="play-btn" id="readerPlayBtn"></button>
+          <div class="speed-btns" role="group" id="readerSpeedBtns" aria-label="Speed">
+            <button type="button" class="speed-btn" data-speed="0.75">0.75×</button>
+            <button type="button" class="speed-btn" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="1.25">1.25×</button>
+            <button type="button" class="speed-btn" data-speed="1.5">1.5×</button>
+          </div>
+        </div>
+        <p class="audio-status" id="readerAudioStatus" hidden></p>
+        <button type="button" class="share-btn" id="shareReaderHadithBtn">📤 <span id="shareReaderHadithText"></span></button>
+        <p class="share-feedback" id="readerShareFeedback" hidden></p>
+      </div>
+
+      <!-- Book Reader view (translation only, no Arabic) -->
+      <div id="hadithBookReaderView" hidden>
+        <button type="button" class="back-btn" id="hadithBookReaderBackBtn"></button>
+        <div class="reader-header">
+          <h2 class="reader-name" id="bookReaderName"></h2>
+          <p class="reader-meta" id="bookReaderMeta"></p>
+        </div>
+        <div class="font-row">
+          <span class="font-label" id="hadithFontLabel"></span>
+          <div class="font-btns" role="group" id="hadithFontBtns" aria-label="Font size">
+            <button type="button" class="font-btn" data-size="1" style="font-size:0.85rem">A</button>
+            <button type="button" class="font-btn" data-size="2" style="font-size:1rem">A</button>
+            <button type="button" class="font-btn" data-size="3" style="font-size:1.15rem">A</button>
+            <button type="button" class="font-btn" data-size="4" style="font-size:1.3rem">A</button>
+            <button type="button" class="font-btn" data-size="5" style="font-size:1.5rem">A</button>
+          </div>
+        </div>
+        <div id="bookReaderBody"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Dua tab (Phase 4) -->
+  <section id="panel-dua" class="tab-panel dua-panel dfs-3" role="tabpanel" aria-labelledby="tabDua" hidden>
+    <div id="duaLoading" class="quran-loading" hidden></div>
+    <div id="duaError" class="quran-error" hidden></div>
+
+    <div id="duaContent" hidden>
+      <!-- Dua list (grouped by category) -->
+      <div id="duaListView">
+        <h2 class="section-title" id="duaListTitle"></h2>
+        <p class="quran-note" id="duaListNote"></p>
+        <div class="search-row">
+          <input type="search" id="duaSearch" class="hadith-search" autocomplete="off">
+        </div>
+        <div id="duaGroups"></div>
+        <div id="duaSearchResults" hidden>
+          <h3 class="section-title" id="duaSearchResultsTitle"></h3>
+          <div class="dua-list" id="duaSearchList"></div>
+          <p class="no-results" id="duaNoResults" hidden></p>
+        </div>
+      </div>
+
+      <!-- Dua detail -->
+      <div id="duaDetailView" hidden>
+        <button type="button" class="back-btn" id="duaBackBtn"></button>
+        <div id="duaDetailBody"></div>
+        <button type="button" class="share-btn" id="shareDuaBtn">📤 <span id="shareDuaText"></span></button>
+        <p class="share-feedback" id="duaShareFeedback" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p id="footerText">নূর বাংলা — নামাজ, কুরআন, হাদিস ও দোয়া</p>
+</footer>
+
+<script src="js/hijri.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/quran.js"></script>
+<script src="js/hadith.js"></script>
+<script src="js/dua.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
