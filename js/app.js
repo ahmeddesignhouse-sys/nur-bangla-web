@@ -142,7 +142,8 @@
       pos_qawmah: 'কওমা',
       pos_sujud: 'সিজদা',
       pos_jalsa: 'জলসা',
-      pos_tashahhud: 'তাশাহহুদ'
+      pos_tashahhud: 'তাশাহহুদ',
+      pos_salam: 'সালাম'
     },
     en: {
       prayer: 'Prayer', quran: 'Quran', hadith: 'Hadith', dua: 'Dua',
@@ -271,7 +272,8 @@
       pos_qawmah: 'Qawmah (standing up)',
       pos_sujud: 'Sujud (prostration)',
       pos_jalsa: 'Jalsa (sitting between sujuds)',
-      pos_tashahhud: 'Tashahhud (sitting)'
+      pos_tashahhud: 'Tashahhud (sitting)',
+      pos_salam: 'Salam'
     },
     hi: {
       prayer: 'नमाज़', quran: 'क़ुरआन', hadith: 'हदीस', dua: 'दुआ',
@@ -400,7 +402,8 @@
       pos_qawmah: 'क़ौमा',
       pos_sujud: 'सजदा',
       pos_jalsa: 'जलसा',
-      pos_tashahhud: 'तशह्हुद'
+      pos_tashahhud: 'तशह्हुद',
+      pos_salam: 'सलाम'
     }
   };
 
@@ -589,7 +592,7 @@
       woman: { bn: 'মহিলারাও তাশাহহুদের সময় ডান হাতের তর্জনী তুলবেন।', en: 'Women also raise the index finger of the right hand during Tashahhud.', hi: 'महिलाएँ भी तशह्हुद के समय दाएँ हाथ की तर्जनी उठाएँ।' }
     },
     {
-      pos: null,
+      pos: 'salam',
       title: { bn: 'সালাম — নামাজ শেষ', en: 'Salam — ending the prayer', hi: 'सलाम — नमाज़ ख़त्म' },
       body: { bn: 'প্রথমে ডান দিকে মুখ ফিরিয়ে বলুন "আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ", তারপর বাম দিকে মুখ ফিরিয়ে একই কথা বলুন। নামাজ শেষ — এখন তাসবিহ, দরুদ ও দোয়া করতে পারেন।', en: 'First turn your face to the right and say "As-salamu \'alaykum wa rahmatullah", then turn to the left and say the same. The prayer is complete — now you may do tasbih, darud and duas.', hi: 'पहले दाईं ओर मुँह फेरकर "अस-सलामु अलैकुम व रहमतुल्लाह" कहें, फिर बाईं ओर मुँह फेरकर वही कहें। नमाज़ पूरी हो गई — अब तस्बीह, दरूद और दुआएँ कर सकते हैं।' },
       say: ['salam']
