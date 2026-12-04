@@ -125,7 +125,23 @@
       guideSteps: 'ধাপসমূহ',
       guideSurahs: 'গুরুত্বপূর্ণ সূরা ও দোয়া',
       guideNote: 'লক্ষ্য করুন',
-      guideClose: 'বন্ধ করুন'
+      guideClose: 'বন্ধ করুন',
+      guideBefore: 'শুরু করার আগে',
+      guideWudu: 'ওযু — পবিত্রতা',
+      guideNiyyah: 'নিয়ত',
+      guideLesson: 'ধাপে ধাপে নামাজ',
+      guideStructure: 'রাকাতের গঠন',
+      guideMistakes: 'সাধারণ ভুলগুলো',
+      guideMan: 'পুরুষ',
+      guideWoman: 'মহিলা',
+      guideGender: 'পুরুষ / মহিলা',
+      guideForWomen: 'মহিলাদের জন্য',
+      pos_qiyam: 'দাঁড়ানো (কিয়াম)',
+      pos_ruku: 'রুকু',
+      pos_qawmah: 'কওমা',
+      pos_sujud: 'সিজদা',
+      pos_jalsa: 'জলসা',
+      pos_tashahhud: 'তাশাহহুদ'
     },
     en: {
       prayer: 'Prayer', quran: 'Quran', hadith: 'Hadith', dua: 'Dua',
@@ -237,7 +253,23 @@
       guideSteps: 'Steps',
       guideSurahs: 'Key surahs & duas',
       guideNote: 'Note',
-      guideClose: 'Close'
+      guideClose: 'Close',
+      guideBefore: 'Before you start',
+      guideWudu: 'Wudu — getting pure',
+      guideNiyyah: 'Niyyah — intention',
+      guideLesson: 'Prayer, step by step',
+      guideStructure: 'How the rakats fit together',
+      guideMistakes: 'Common mistakes to avoid',
+      guideMan: 'Man',
+      guideWoman: 'Woman',
+      guideGender: 'Man / Woman',
+      guideForWomen: 'For women',
+      pos_qiyam: 'Standing (Qiyam)',
+      pos_ruku: 'Ruku (bowing)',
+      pos_qawmah: 'Qawmah (standing up)',
+      pos_sujud: 'Sujud (prostration)',
+      pos_jalsa: 'Jalsa (sitting between sujuds)',
+      pos_tashahhud: 'Tashahhud (sitting)'
     },
     hi: {
       prayer: 'नमाज़', quran: 'क़ुरआन', hadith: 'हदीस', dua: 'दुआ',
@@ -349,106 +381,347 @@
       guideSteps: 'चरण',
       guideSurahs: 'महत्वपूर्ण सूरहें व दुआएँ',
       guideNote: 'ध्यान दें',
-      guideClose: 'बंद करें'
+      guideClose: 'बंद करें',
+      guideBefore: 'शुरू करने से पहले',
+      guideWudu: 'वुज़ू — पाक होना',
+      guideNiyyah: 'निय्यत',
+      guideLesson: 'क़दम-दर-क़दम नमाज़',
+      guideStructure: 'रकअतों की तरतीब',
+      guideMistakes: 'आम ग़लतियों से बचें',
+      guideMan: 'पुरुष',
+      guideWoman: 'महिला',
+      guideGender: 'पुरुष / महिला',
+      guideForWomen: 'महिलाओं के लिए',
+      pos_qiyam: 'खड़ा होना (क़ियाम)',
+      pos_ruku: 'रुकू',
+      pos_qawmah: 'क़ौमा',
+      pos_sujud: 'सजदा',
+      pos_jalsa: 'जलसा',
+      pos_tashahhud: 'तशह्हुद'
     }
   };
 
-  // ---- Prayer guides (Fix 3) — standard Hanafi practice -----------------
-  // Generic steps (same for every prayer); per-prayer rakat counts reuse
-  // the existing fajrRakat / dhuhrRakat / ... keys. Notes and key
-  // surahs/duas are per prayer, in all three UI languages.
-  var GUIDE_STEPS = {
+  // ---- Prayer guides — beginner step-by-step lessons (expanded) ---------
+  // Hanafi practice. Recitations are shared (Arabic + Latin transliteration
+  // + meaning in the UI language); the lesson steps reference them by id.
+  // Illustrations are hand-coded inline SVG line art (no faces), one per
+  // prayer position, with a man and a woman variant.
+
+  var GUIDE_SAY = {
+    takbir: {
+      ar: 'اللهُ أَكْبَر',
+      tr: 'Allahu Akbar',
+      mean: { bn: 'আল্লাহ সবচেয়ে বড়।', en: 'Allah is the Greatest.', hi: 'अल्लाह सबसे बड़ा है।' }
+    },
+    sana: {
+      ar: 'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ',
+      tr: "Subhanaka Allahumma wa bihamdika, wa tabarakasmuka, wa ta'ala jadduka, wa la ilaha ghayruk.",
+      mean: { bn: 'হে আল্লাহ, তুমি পবিত্র এবং প্রশংসিত। তোমার নাম বরকতময়, তোমার মর্যাদা সুউচ্চ, আর তুমি ছাড়া কোনো ইলাহ নেই।', en: 'Glory be to You, O Allah, and praise be to You. Blessed is Your name, exalted is Your majesty, and there is no god besides You.', hi: 'ऐ अल्लाह, तू पाक है और तेरी ही तारीफ़ है। तेरा नाम बरकत वाला है, तेरी शान बहुत ऊँची है, और तेरे सिवा कोई माबूद नहीं।' }
+    },
+    fatiha: {
+      ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+      tr: "Bismillahir Rahmanir Rahim\nAlhamdu lillahi Rabbil 'alamin\nAr-Rahmanir Rahim\nMaliki yawmid-Din\nIyyaka na'budu wa iyyaka nasta'in\nIhdinas-siratal mustaqim\nSiratal ladhina an'amta 'alayhim, ghayril maghdubi 'alayhim wa lad-dallin",
+      mean: { bn: 'পরম করুণাময় ও অসীম দয়ালু আল্লাহর নামে। সমস্ত প্রশংসা আল্লাহর, যিনি সকল জগতের প্রতিপালক। পরম করুণাময়, অসীম দয়ালু। বিচার দিনের মালিক। আমরা শুধু তোমারই ইবাদত করি এবং শুধু তোমারই কাছে সাহায্য চাই। আমাদের সরল পথ দেখাও — তাদের পথ, যাদের তুমি অনুগ্রহ করেছ; যাদের উপর তোমার ক্রোধ নেমেছে তাদের নয়, আর পথভ্রষ্টদেরও নয়।', en: 'In the name of Allah, the Most Gracious, the Most Merciful. All praise is for Allah, Lord of all the worlds. The Most Gracious, the Most Merciful. Master of the Day of Judgement. You alone we worship, and You alone we ask for help. Guide us to the straight path — the path of those You have blessed, not of those who earned Your anger, nor of those who went astray.', hi: 'परम दयालु और अत्यंत कृपालु अल्लाह के नाम से। सारी प्रशंसा अल्लाह के लिए है, जो सारे जगतों का पालनहार है। परम दयालु, अत्यंत कृपालु। न्याय के दिन का मालिक। हम केवल तेरी ही इबादत करते हैं और केवल तुझसे ही मदद माँगते हैं। हमें सीधे रास्ते पर चला — उन लोगों का रास्ता जिन पर तूने कृपा की; उन पर नहीं जिन पर तेरा क्रोध हुआ, और न ही भटके हुओं पर।' }
+    },
+    ikhlas: {
+      ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+      tr: 'Qul huwallahu ahad\nAllahus-Samad\nLam yalid wa lam yulad\nWa lam yakul lahu kufuwan ahad',
+      mean: { bn: 'বলুন: তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি, তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমকক্ষ কেউ নেই।', en: 'Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. And there is none equal to Him.', hi: 'कहो: वह अल्लाह है, एक। अल्लाह बेनियाज़ है। न वह किसी का बाप है और न वह किसी का बेटा। और उसके बराबर कोई नहीं।' }
+    },
+    ruku: {
+      ar: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ',
+      tr: "Subhana Rabbiyal 'Azeem",
+      mean: { bn: 'আমার মহান প্রতিপালক কতই না পবিত্র!', en: 'How perfect is my Lord, the Supreme!', hi: 'मेरा परवरदिगार, जो सबसे बड़ा है, कितना पाक है!' }
+    },
+    qawmah1: {
+      ar: 'سَمِعَ اللهُ لِمَنْ حَمِدَهُ',
+      tr: "Sami' Allahu liman hamidah",
+      mean: { bn: 'আল্লাহ শোনেন যে তাঁর প্রশংসা করে।', en: 'Allah hears the one who praises Him.', hi: 'अल्लाह उसकी सुनता है जो उसकी तारीफ़ करता है।' }
+    },
+    qawmah2: {
+      ar: 'رَبَّنَا لَكَ الْحَمْدُ',
+      tr: 'Rabbana lakal hamd',
+      mean: { bn: 'হে আমাদের প্রতিপালক, সব প্রশংসা তোমারই।', en: 'Our Lord, all praise is for You.', hi: 'ऐ हमारे रब, सारी तारीफ़ तेरे ही लिए है।' }
+    },
+    sujud: {
+      ar: 'سُبْحَانَ رَبِّيَ الْأَعْلَى',
+      tr: "Subhana Rabbiyal A'la",
+      mean: { bn: 'আমার সর্বোচ্চ প্রতিপালক কতই না পবিত্র!', en: 'How perfect is my Lord, the Most High!', hi: 'मेरा परवरदिगार, जो सबसे बुलंद है, कितना पाक है!' }
+    },
+    jalsa: {
+      ar: 'رَبِّ اغْفِرْ لِي',
+      tr: 'Rabbighfirli',
+      mean: { bn: 'হে আমার প্রতিপালক, আমাকে ক্ষমা করো।', en: 'My Lord, forgive me.', hi: 'ऐ मेरे रब, मुझे माफ़ कर।' }
+    },
+    tashahhud: {
+      ar: 'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+      tr: "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan 'abduhu wa rasuluh.",
+      mean: { bn: 'সব সম্মান, নামাজ ও পবিত্র কথা আল্লাহরই জন্য। হে নবী, আপনার উপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের উপর ও আল্লাহর নেক বান্দাদের উপর শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো ইলাহ নেই, এবং আমি সাক্ষ্য দিচ্ছি মুহাম্মদ (সা.) আল্লাহর বান্দা ও রাসুল।', en: 'All greetings, prayers and good words belong to Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger.', hi: 'सारी इज़्ज़त, नमाज़ें और पाक बातें अल्लाह ही के लिए हैं। ऐ नबी, आप पर सलाम, अल्लाह की रहमत और बरकतें हों। हम पर और अल्लाह के नेक बंदों पर सलाम हो। मैं गवाही देता हूँ कि अल्लाह के सिवा कोई माबूद नहीं, और मैं गवाही देता हूँ कि मुहम्मद अल्लाह के बंदे और रसूल हैं।' }
+    },
+    darud: {
+      ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ',
+      tr: "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammadin, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahima, innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammadin, kama barakta 'ala Ibrahima wa 'ala ali Ibrahima, innaka Hamidun Majid.",
+      mean: { bn: 'হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারের উপর রহমত বর্ষণ করুন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারের উপর রহমত বর্ষণ করেছিলেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত। হে আল্লাহ, মুহাম্মদ (সা.) ও তাঁর পরিবারকে বরকত দিন, যেমন আপনি ইবরাহিম (আ.) ও তাঁর পরিবারকে বরকত দিয়েছিলেন। নিশ্চয়ই আপনি প্রশংসিত ও মহিমান্বিত।', en: 'O Allah, bless Muhammad and the family of Muhammad as You blessed Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious. O Allah, favour Muhammad and the family of Muhammad as You favoured Ibrahim and the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.', hi: 'ऐ अल्लाह, मुहम्मद और उनके घराने पर रहमत नाज़िल कर, जैसे तूने इब्राहीम और उनके घराने पर रहमत नाज़िल की। बेशक तू तारीफ़ के लायक और बुज़ुर्गी वाला है। ऐ अल्लाह, मुहम्मद और उनके घराने को बरकत दे, जैसे तूने इब्राहीम और उनके घराने को बरकत दी। बेशक तू तारीफ़ के लायक और बुज़ुर्गी वाला है।' }
+    },
+    duaSalam: {
+      ar: 'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ',
+      tr: "Allahumma inni zalamtu nafsi zulman kathira, wa la yaghfirudh-dhunuba illa Anta, faghfirli maghfiratan min 'indika, warhamni, innaka Antal Ghafurur Rahim.",
+      mean: { bn: 'হে আল্লাহ, আমি নিজের উপর অনেক জুলুম করেছি, আর তুমি ছাড়া গুনাহ ক্ষমা করার কেউ নেই। তাই তোমার পক্ষ থেকে আমাকে ক্ষমা করো ও আমার উপর রহম করো। নিশ্চয়ই তুমি ক্ষমাশীল, দয়ালু।', en: 'O Allah, I have wronged myself greatly, and no one forgives sins except You. So forgive me with a forgiveness from You, and have mercy on me. Indeed, You are the Most Forgiving, the Most Merciful.', hi: 'ऐ अल्लाह, मैंने अपने ऊपर बहुत ज़ुल्म किया है, और तेरे सिवा गुनाहों को कोई माफ़ नहीं करता। इसलिए अपनी तरफ़ से मुझे माफ़ कर और मुझ पर रहम कर। बेशक तू बहुत माफ़ करने वाला, बहुत रहम करने वाला है।' }
+    },
+    salam: {
+      ar: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ',
+      tr: "As-salamu 'alaykum wa rahmatullah",
+      mean: { bn: 'আপনাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।', en: 'Peace and the mercy of Allah be upon you.', hi: 'तुम पर सलाम और अल्लाह की रहमत हो।' }
+    },
+    qunut: {
+      ar: 'اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَى وَنَحْفِدُ وَنَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ',
+      tr: "Allahumma inna nasta'inuka wa nastaghfiruka wa nu'minu bika wa natawakkalu 'alayka wa nuthni 'alaykal khayra wa nashkuruka wa la nakfuruka wa nakhla'u wa natruku man yafjuruka. Allahumma iyyaka na'budu wa laka nusalli wa nasjudu wa ilayka nas'a wa nahfidu wa narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+      mean: { bn: 'হে আল্লাহ, আমরা তোমার সাহায্য চাই, তোমার কাছে ক্ষমা চাই, তোমার উপর ঈমান আনি, তোমার উপর ভরসা করি, তোমার ভালো প্রশংসা করি, তোমার শুকরিয়া আদায় করি এবং তোমার অকৃতজ্ঞ হই না। যে তোমার অবাধ্য হয় তাকে আমরা ত্যাগ করি। হে আল্লাহ, শুধু তোমারই ইবাদত করি, তোমার জন্যই নামাজ পড়ি ও সিজদা করি, তোমার দিকেই ছুটে যাই ও সেবায় লেগে থাকি, তোমার রহমতের আশা করি ও তোমার শাস্তিকে ভয় করি। নিশ্চয়ই তোমার শাস্তি কাফেরদের পাকড়াও করবে।', en: 'O Allah, we seek Your help, ask Your forgiveness, believe in You, rely on You, praise You for all good, thank You and are not ungrateful to You. We cast off and leave whoever disobeys You. O Allah, You alone we worship, to You we pray and prostrate, to You we hasten and serve, hoping for Your mercy and fearing Your punishment. Indeed, Your punishment will overtake the disbelievers.', hi: 'ऐ अल्लाह, हम तुझसे मदद माँगते हैं, तुझसे माफ़ी माँगते हैं, तुझ पर ईमान लाते हैं, तुझ पर भरोसा करते हैं, तेरी भलाई की तारीफ़ करते हैं, तेरा शुक्र अदा करते हैं और तेरी नाशुक्री नहीं करते। जो तेरी नाफ़रमानी करे उसे हम छोड़ देते हैं। ऐ अल्लाह, हम केवल तेरी ही इबादत करते हैं, तेरे ही लिए नमाज़ पढ़ते और सजदा करते हैं, तेरी ही तरफ़ दौड़ते और तेरी ही ख़िदमत में लगे रहते हैं, तेरी रहमत की उम्मीद करते हैं और तेरे अज़ाब से डरते हैं। बेशक तेरा अज़ाब काफ़िरों को पकड़ेगा।' }
+    }
+  };
+
+  // Wudu in order + note, and niyyah ({prayer} is replaced with the prayer name).
+  var GUIDE_WUDU = {
     bn: [
-      'ওযু করুন — হাত, মুখ, মাথা মাসেহ ও পা ধুয়ে পবিত্র হোন।',
-      'কিবলার দিকে মুখ করে মনে মনে নিয়ত করুন (যেমন: ফজরের ২ রাকাত ফরয পড়ছি)।',
-      'তাকবীর বলুন — "আল্লাহু আকবার" বলে হাত বেঁধে দাঁড়ান।',
-      'সানা পড়ুন, তারপর সূরা আল-ফাতিহা ও অন্য একটি সূরা পড়ুন।',
-      'রুকু করুন — পিঠ সোজা রেখে ৩ বার "সুবহানা রব্বিয়াল আযীম" পড়ুন।',
-      'সিজদা করুন — ২ বার সিজদায় "সুবহানা রব্বিয়াল আ\'লা" পড়ুন।',
-      'শেষ রাকাতে তাশাহহুদ, দরুদ ও দোয়া পড়ে দুই দিকে সালাম ফেরান।'
+      'দুই হাত কবজি পর্যন্ত ৩ বার ধুয়ে নিন।',
+      '৩ বার কুলি করুন ও নাকে পানি দিয়ে পরিষ্কার করুন।',
+      'পুরো মুখ ৩ বার ধুয়ে নিন।',
+      'দুই হাত কনুইসহ ৩ বার ধুয়ে নিন।',
+      'ভেজা হাতে মাথা মাসেহ করুন ও কান মুছে নিন।',
+      'দুই পা গোড়ালিসহ ৩ বার ধুয়ে নিন।'
     ],
     en: [
-      'Perform wudu — wash hands, face, head (masah) and feet to be pure.',
-      'Face the Qibla and make niyyah in your heart (e.g. "I intend to pray 2 rakats of Fajr Fard").',
-      'Say the takbir — "Allahu Akbar" — and fold your hands while standing.',
-      'Recite Sana, then Surah Al-Fatiha and another surah.',
-      'Bow in ruku — keep your back straight and say "Subhana Rabbiyal Azeem" 3 times.',
-      'Prostrate in sujud — say "Subhana Rabbiyal A\'la" 3 times in each of the 2 sujuds.',
-      'In the last rakat recite Tashahhud, Darud and dua, then give salam to both sides.'
+      'Wash both hands up to the wrists 3 times.',
+      'Rinse the mouth 3 times and clean the nose with water 3 times.',
+      'Wash the whole face 3 times.',
+      'Wash both arms up to and including the elbows 3 times.',
+      'Wipe the head (masah) with wet hands and wipe the ears.',
+      'Wash both feet up to and including the ankles 3 times.'
     ],
     hi: [
-      'वुज़ू करें — हाथ, चेहरा, सिर का मसह और पैर धोकर पाक हो जाएँ।',
-      'क़िबला की ओर मुँह करके दिल में निय्यत करें (जैसे: "मैं फ़ज्र के २ रकअत फ़र्ज़ पढ़ रहा हूँ")।',
-      'तकबीर कहें — "अल्लाहु अकबर" — और खड़े होकर हाथ बाँधें।',
-      'सना पढ़ें, फिर सूरह अल-फ़ातिहा और एक और सूरह पढ़ें।',
-      'रुकू करें — पीठ सीधी रखकर ३ बार "सुब्हान रब्बियल अज़ीम" पढ़ें।',
-      'सजदा करें — दोनों सजदों में ३ बार "सुब्हान रब्बियल आला" पढ़ें।',
-      'आख़िरी रकअत में तशह्हुद, दरूद और दुआ पढ़कर दोनों तरफ़ सलाम फेरें।'
+      'दोनों हाथ कलाई तक ३ बार धोएँ।',
+      '३ बार कुल्ली करें और नाक में पानी डालकर साफ़ करें।',
+      'पूरा चेहरा ३ बार धोएँ।',
+      'दोनों हाथ कोहनियों समेत ३ बार धोएँ।',
+      'गीले हाथों से सिर का मसह करें और कान साफ़ करें।',
+      'दोनों पैर टखनों समेत ३ बार धोएँ।'
+    ]
+  };
+
+  var GUIDE_WUDU_NOTE = {
+    bn: 'শুরুতে "বিসমিল্লাহ" বলা সুন্নত। প্রতিটি অঙ্গ ৩ বার ধোয়া সুন্নত; ১ বার ধুলেও ওযু হয়ে যায়।',
+    en: 'Saying "Bismillah" at the start is Sunnah. Washing each part 3 times is Sunnah; washing once is enough for wudu to be valid.',
+    hi: 'शुरू में "बिस्मिल्लाह" कहना सुन्नत है। हर हिस्सा ३ बार धोना सुन्नत है; १ बार धोने से भी वुज़ू हो जाता है।'
+  };
+
+  var GUIDE_NIYYAH = {
+    bn: 'পরিষ্কার জায়গায় কিবলার (মক্কার) দিকে মুখ করে সোজা হয়ে দাঁড়ান। মনে মনে নিয়ত করুন — যেমন: "আমি {prayer}-এর ফরয নামাজ পড়ছি, শুধু আল্লাহর জন্য।" নিয়ত মুখে বলা জরুরি নয়; মনের ইচ্ছাই আসল নিয়ত। পুরুষেরা নাভি থেকে হাঁটু পর্যন্ত এবং মহিলারা মুখ ও হাতের কবজি ছাড়া পুরো শরীর ঢেকে নামাজ পড়বেন।',
+    en: 'Stand straight facing the Qibla (towards Makkah) on a clean spot. Make niyyah in your heart — for example: "I intend to pray the Fard prayer of {prayer}, for Allah alone." You do not have to say it aloud; the intention in the heart is the real niyyah. Men must cover from the navel to the knees, and women must cover the whole body except the face and hands.',
+    hi: 'साफ़ जगह पर क़िबला (मक्का) की ओर मुँह करके सीधे खड़े हों। दिल में निय्यत करें — जैसे: "मैं {prayer} की फ़र्ज़ नमाज़ पढ़ रहा हूँ, सिर्फ़ अल्लाह के लिए।" इसे ज़बान से कहना ज़रूरी नहीं; दिल का इरादा ही असली निय्यत है। पुरुष नाभि से घुटनों तक और महिलाएँ चेहरे और हाथों के अलावा पूरा शरीर ढककर नमाज़ पढ़ें।'
+  };
+
+  // The lesson: one numbered step per action. `pos` picks the illustration
+  // (null = no picture); `say` lists recitation ids shown as cards;
+  // `woman` is shown only when the woman illustrations are selected.
+  var GUIDE_LESSON = [
+    {
+      pos: 'qiyam',
+      title: { bn: 'তাকবীর — হাত বাঁধা', en: 'Takbir — folding the hands', hi: 'तकबीर — हाथ बाँधना' },
+      body: { bn: 'কিবলার দিকে সোজা হয়ে দাঁড়ান। দুই হাত কান পর্যন্ত তুলে বলুন "আল্লাহু আকবার"। তারপর ডান হাত বাম হাতের উপর রেখে নাভির নিচে বাঁধুন। চোখ সিজদার জায়গার দিকে রাখুন।', en: 'Stand straight facing the Qibla. Raise both hands to your ears and say "Allahu Akbar". Then place your right hand over your left hand and fold them below the navel. Keep your eyes on the spot where you will prostrate.', hi: 'क़िबला की ओर सीधे खड़े हों। दोनों हाथ कानों तक उठाकर "अल्लाहु अकबर" कहें। फिर दायाँ हाथ बाएँ हाथ पर रखकर नाभि के नीचे बाँधें। नज़र सजदे की जगह पर रखें।' },
+      say: ['takbir'],
+      woman: { bn: 'মহিলারা হাত কাঁধ পর্যন্ত তুলবেন এবং বুকের উপর বাঁধবেন।', en: 'Women raise their hands to the shoulders and fold them on the chest.', hi: 'महिलाएँ हाथ कंधों तक उठाएँ और सीने पर बाँधें।' }
+    },
+    {
+      pos: 'qiyam',
+      title: { bn: 'সানা', en: 'Sana', hi: 'सना' },
+      body: { bn: 'হাত বাঁধা অবস্থায় সানা পড়ুন।', en: 'While standing with your hands folded, recite Sana.', hi: 'हाथ बाँधे हुए सना पढ़ें।' },
+      say: ['sana']
+    },
+    {
+      pos: 'qiyam',
+      title: { bn: 'সূরা আল-ফাতিহা ও একটি ছোট সূরা', en: 'Surah Al-Fatiha and a short surah', hi: 'सूरह अल-फ़ातिहा और एक छोटी सूरह' },
+      body: { bn: 'প্রথমে সূরা আল-ফাতিহা পড়ুন, তারপর কুরআনের যেকোনো একটি ছোট সূরা — যেমন সূরা আল-ইখলাস। আস্তে ও স্পষ্ট করে পড়ুন, অর্থের দিকে মন দিন।', en: 'First recite Surah Al-Fatiha, then any short surah of the Quran — for example Surah Al-Ikhlas. Recite slowly and clearly, thinking about the meaning.', hi: 'पहले सूरह अल-फ़ातिहा पढ़ें, फिर क़ुरआन की कोई छोटी सूरह — जैसे सूरह अल-इख़लास। धीरे और साफ़ पढ़ें, मतलब पर ध्यान दें।' },
+      say: ['fatiha', 'ikhlas'],
+      note: { bn: '৩য় ও ৪র্থ ফরয রাকাতে শুধু সূরা ফাতিহা পড়ুন — আর কোনো সূরা নয়।', en: 'In the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha — no extra surah.', hi: 'फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें — कोई और सूरह नहीं।' }
+    },
+    {
+      pos: 'ruku',
+      title: { bn: 'রুকু — ঝুঁকে দাঁড়ানো', en: 'Ruku — bowing', hi: 'रुकू — झुकना' },
+      body: { bn: '"আল্লাহু আকবার" বলে ঝুঁকে পড়ুন। পিঠ সোজা ও সমান রাখুন, দুই হাত দিয়ে হাঁটু ধরুন। এই অবস্থায় ৩ বার (অথবা ৫/৭ বার) তাসবিহ পড়ুন।', en: 'Say "Allahu Akbar" and bow. Keep your back straight and level, and hold your knees with both hands. In this position say the tasbih 3 times (or 5 or 7 times).', hi: '"अल्लाहु अकबर" कहकर झुकें। पीठ सीधी और बराबर रखें, दोनों हाथों से घुटने पकड़ें। इस हालत में ३ बार (या ५/७ बार) तस्बीह पढ़ें।' },
+      say: ['ruku'],
+      woman: { bn: 'মহিলারা কম ঝুঁকবেন — পিঠ পুরো সমান করার দরকার নেই; হাত হাঁটুর উপর রাখুন, কনুই শরীরের সাথে লাগিয়ে রাখুন।', en: 'Women bow less — the back does not need to be fully level; rest the hands on the knees and keep the elbows close to the body.', hi: 'महिलाएँ कम झुकें — पीठ पूरी तरह बराबर करने की ज़रूरत नहीं; हाथ घुटनों पर रखें, कोहनियाँ शरीर से लगी रहें।' }
+    },
+    {
+      pos: 'qawmah',
+      title: { bn: 'কওমা — রুকু থেকে সোজা হয়ে দাঁড়ানো', en: 'Qawmah — standing up from ruku', hi: 'क़ौमा — रुकू से सीधे खड़े होना' },
+      body: { bn: 'উঠতে উঠতে বলুন "সামিআল্লাহু লিমান হামিদাহ"। সোজা হয়ে দাঁড়িয়ে একটু থামুন, তারপর বলুন "রব্বানা লাকাল হামদ"। তাড়াহুড়ো করবেন না — পুরোপুরি সোজা হয়ে দাঁড়ানো জরুরি।', en: 'As you rise, say "Sami\' Allahu liman hamidah". Stand fully straight and pause a moment, then say "Rabbana lakal hamd". Do not rush — standing fully upright is required.', hi: 'उठते हुए "समिअल्लाहु लिमन हमिदह" कहें। पूरी तरह सीधे खड़े होकर एक पल रुकें, फिर "रब्बना लकल हम्द" कहें। जल्दी न करें — पूरी तरह सीधे खड़ा होना ज़रूरी है।' },
+      say: ['qawmah1', 'qawmah2']
+    },
+    {
+      pos: 'sujud',
+      title: { bn: 'সিজদা — প্রথম ও দ্বিতীয় সিজদা', en: 'Sujud — the two prostrations', hi: 'सजदा — दोनों सजदे' },
+      body: { bn: '"আল্লাহু আকবার" বলে সিজদায় যান — প্রথমে হাঁটু, তারপর হাত, তারপর কপাল ও নাক মাটিতে রাখুন। হাতের আঙুল কিবলার দিকে রাখুন, পায়ের আঙুল ভাঁজ করে মাটিতে রাখুন। প্রত্যেক সিজদায় ৩ বার তাসবিহ পড়ুন।', en: 'Say "Allahu Akbar" and go into sujud — first the knees, then the hands, then the forehead and nose on the ground. Keep the fingers pointing towards the Qibla and the toes bent on the ground. In each sujud say the tasbih 3 times.', hi: '"अल्लाहु अकबर" कहकर सजदे में जाएँ — पहले घुटने, फिर हाथ, फिर माथा और नाक ज़मीन पर रखें। उँगलियाँ क़िबला की ओर हों, पैरों की उँगलियाँ मोड़कर ज़मीन पर रखें। हर सजदे में ३ बार तस्बीह पढ़ें।' },
+      say: ['sujud'],
+      woman: { bn: 'মহিলারা শরীর মাটির কাছাকাছি রাখবেন — কনুই মাটিতে লাগিয়ে, বাহু শরীরের সাথে মিলিয়ে, পা একসাথে রেখে সিজদা করুন।', en: 'Women keep the body close to the ground — elbows resting on the ground, arms close to the body, feet together.', hi: 'महिलाएँ शरीर ज़मीन के क़रीब रखें — कोहनियाँ ज़मीन पर लगाकर, बाँहें शरीर से मिलाकर, पैर एक साथ रखकर सजदा करें।' }
+    },
+    {
+      pos: 'jalsa',
+      title: { bn: 'জলসা — দুই সিজদার মাঝে বসা', en: 'Jalsa — sitting between the two sujuds', hi: 'जलसा — दोनों सजदों के बीच बैठना' },
+      body: { bn: 'প্রথম সিজদা থেকে "আল্লাহু আকবার" বলে উঠে বসুন। বাম পায়ের উপর বসুন, ডান পা খাড়া রাখুন, দুই হাত হাঁটুর উপর রাখুন। এই দোয়াটি পড়ুন, একটু থামুন, তারপর দ্বিতীয় সিজদা করুন (আগের ধাপের মতো)।', en: 'Rise from the first sujud saying "Allahu Akbar" and sit. Sit on your left foot, keep the right foot upright, and rest both hands on your knees. Recite this dua, pause a moment, then do the second sujud (same as the previous step).', hi: 'पहले सजदे से "अल्लाहु अकबर" कहकर उठकर बैठें। बाएँ पैर पर बैठें, दायाँ पैर खड़ा रखें, दोनों हाथ घुटनों पर रखें। यह दुआ पढ़ें, एक पल रुकें, फिर दूसरा सजदा करें (पिछले चरण जैसा)।' },
+      say: ['jalsa'],
+      woman: { bn: 'মহিলারা দুই পা ডান দিকে ভাঁজ করে বসবেন।', en: 'Women sit with both legs folded to the right side.', hi: 'महिलाएँ दोनों पैर दाईं ओर मोड़कर बैठें।' }
+    },
+    {
+      pos: 'tashahhud',
+      title: { bn: 'দ্বিতীয় রাকাত ও বসা', en: 'Second rakat and sitting', hi: 'दूसरी रकअत और बैठना' },
+      body: { bn: 'দ্বিতীয় সিজদা শেষে "আল্লাহু আকবার" বলে সোজা হয়ে দাঁড়ান — এটাই দ্বিতীয় রাকাত। আবার সূরা ফাতিহা ও একটি সূরা পড়ুন, তারপর রুকু, কওমা ও দুই সিজদা করুন। তারপর বসুন: প্রতি ২ রাকাত পর বসে তাশাহহুদ পড়তে হয়। ২ রাকাতের নামাজে এটাই শেষ বসা; ৩ বা ৪ রাকাতের নামাজে এটি মাঝের বসা — এখানে শুধু তাশাহহুদ পড়ে আবার দাঁড়ান।', en: 'After the second sujud, say "Allahu Akbar" and stand up — this is the second rakat. Recite Surah Al-Fatiha and a surah again, then ruku, qawmah and two sujuds. Then sit down: after every 2 rakats you sit for Tashahhud. In a 2-rakat prayer this is the final sitting; in a 3- or 4-rakat prayer it is the middle sitting — recite only Tashahhud here, then stand up again.', hi: 'दूसरे सजदे के बाद "अल्लाहु अकबर" कहकर सीधे खड़े हों — यही दूसरी रकअत है। फिर सूरह फ़ातिहा और एक सूरह पढ़ें, फिर रुकू, क़ौमा और दो सजदे करें। फिर बैठें: हर २ रकअत के बाद तशह्हुद के लिए बैठना होता है। २ रकअत की नमाज़ में यही आख़िरी बैठना है; ३ या ४ रकअत की नमाज़ में यह बीच का बैठना है — यहाँ सिर्फ़ तशह्हुद पढ़कर फिर खड़े हों।' },
+      note: { bn: 'মনে রাখবেন: ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।', en: 'Remember: in the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.', hi: 'याद रखें: फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।' },
+      woman: { bn: 'মহিলারা বসার সময় দুই পা ডান দিকে ভাঁজ করে বসবেন।', en: 'When sitting, women fold both legs to the right side.', hi: 'बैठते समय महिलाएँ दोनों पैर दाईं ओर मोड़कर बैठें।' }
+    },
+    {
+      pos: 'tashahhud',
+      title: { bn: 'শেষ বসা — তাশাহহুদ, দরুদ ও দোয়া', en: 'Final sitting — Tashahhud, Darud and dua', hi: 'आख़िरी बैठना — तशह्हुद, दरूद और दुआ' },
+      body: { bn: 'শেষ রাকাতের সিজদা শেষে বসুন। প্রথমে তাশাহহুদ পড়ুন — "আশহাদু..." বলার সময় ডান হাতের তর্জনী আঙুল তুলুন। তারপর দরুদে ইবরাহিম পড়ুন, তারপর সালামের আগের দোয়াটি পড়ুন।', en: 'After the sujud of the last rakat, sit down. First recite Tashahhud — raise the index finger of your right hand when you say "Ashhadu...". Then recite Darud-e-Ibrahim, then the dua before salam.', hi: 'आख़िरी रकअत के सजदे के बाद बैठें। पहले तशह्हुद पढ़ें — "अश्हदु..." कहते समय दाएँ हाथ की तर्जनी उँगली उठाएँ। फिर दरूद-ए-इब्राहीम पढ़ें, फिर सलाम से पहले की दुआ पढ़ें।' },
+      say: ['tashahhud', 'darud', 'duaSalam'],
+      woman: { bn: 'মহিলারাও তাশাহহুদের সময় ডান হাতের তর্জনী তুলবেন।', en: 'Women also raise the index finger of the right hand during Tashahhud.', hi: 'महिलाएँ भी तशह्हुद के समय दाएँ हाथ की तर्जनी उठाएँ।' }
+    },
+    {
+      pos: null,
+      title: { bn: 'সালাম — নামাজ শেষ', en: 'Salam — ending the prayer', hi: 'सलाम — नमाज़ ख़त्म' },
+      body: { bn: 'প্রথমে ডান দিকে মুখ ফিরিয়ে বলুন "আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ", তারপর বাম দিকে মুখ ফিরিয়ে একই কথা বলুন। নামাজ শেষ — এখন তাসবিহ, দরুদ ও দোয়া করতে পারেন।', en: 'First turn your face to the right and say "As-salamu \'alaykum wa rahmatullah", then turn to the left and say the same. The prayer is complete — now you may do tasbih, darud and duas.', hi: 'पहले दाईं ओर मुँह फेरकर "अस-सलामु अलैकुम व रहमतुल्लाह" कहें, फिर बाईं ओर मुँह फेरकर वही कहें। नमाज़ पूरी हो गई — अब तस्बीह, दरूद और दुआएँ कर सकते हैं।' },
+      say: ['salam']
+    }
+  ];
+
+  var GUIDE_MISTAKES = {
+    bn: [
+      'তাড়াহুড়ো করা — প্রত্যেক অবস্থায় (রুকু, কওমা, সিজদা, বসা) একটু থেমে শান্তভাবে থাকুন; তাড়াহুড়ো করলে নামাজ অসম্পূর্ণ হয়।',
+      'রুকুতে পিঠ বাঁকা রাখা — পিঠ সোজা ও সমান রাখুন, মাথা পিঠের সমান্তরালে রাখুন।',
+      'সিজদায় কপাল-নাক ঠিকমতো মাটিতে না রাখা — কপাল, নাক, দুই হাত, দুই হাঁটু ও পায়ের আঙুল — এই ৭টি অঙ্গ মাটি স্পর্শ করবে।',
+      'না বুঝে খুব দ্রুত পড়া — ধীরে ও স্পষ্ট করে পড়ুন, অর্থ মনে রাখার চেষ্টা করুন।',
+      'ওযু অসম্পূর্ণ রাখা বা শরীর ঢাকা না থাকা — নামাজের আগে ওযু ঠিকমতো করুন এবং নির্ধারিত অংশ ঢেকে নিন।'
+    ],
+    en: [
+      'Rushing — pause calmly in every position (ruku, qawmah, sujud, sitting); rushing makes the prayer incomplete.',
+      'Bending the back wrongly in ruku — keep the back straight and level, with the head in line with the back.',
+      'Not placing the forehead and nose properly on the ground in sujud — the forehead, nose, both hands, both knees and the toes (7 parts) must touch the ground.',
+      'Reciting very fast without understanding — recite slowly and clearly, and try to keep the meaning in mind.',
+      'Praying with incomplete wudu or uncovered body — do wudu properly before prayer and cover the required parts of the body.'
+    ],
+    hi: [
+      'जल्दबाज़ी — हर हालत (रुकू, क़ौमा, सजदा, बैठना) में एक पल शांति से रुकें; जल्दबाज़ी से नमाज़ अधूरी रह जाती है।',
+      'रुकू में पीठ टेढ़ी रखना — पीठ सीधी और बराबर रखें, सिर पीठ की सीध में रखें।',
+      'सजदे में माथा-नाक ठीक से ज़मीन पर न रखना — माथा, नाक, दोनों हाथ, दोनों घुटने और पैरों की उँगलियाँ — ये ७ हिस्से ज़मीन को छुएँगे।',
+      'बिना समझे बहुत तेज़ पढ़ना — धीरे और साफ़ पढ़ें, मतलब याद रखने की कोशिश करें।',
+      'अधूरे वुज़ू या बिना ढके शरीर के साथ नमाज़ — नमाज़ से पहले वुज़ू ठीक से करें और ज़रूरी हिस्से ढक लें।'
     ]
   };
 
   var PRAYER_GUIDES = {
     fajr: {
+      structure: {
+        bn: 'প্রথমে ২ রাকাত সুন্নত পড়ুন, তারপর ২ রাকাত ফরয। দুটোতেই ২য় রাকাতের পর বসে তাশাহহুদ, দরুদ ও দোয়া পড়ে সালাম ফেরান।',
+        en: 'First pray 2 rakats of Sunnah, then 2 rakats of Fard. In both, after the 2nd rakat sit down and recite Tashahhud, Darud and dua, then give salam.',
+        hi: 'पहले २ रकअत सुन्नत पढ़ें, फिर २ रकअत फ़र्ज़। दोनों में दूसरी रकअत के बाद बैठकर तशह्हुद, दरूद और दुआ पढ़कर सलाम फेरें।'
+      },
       note: {
         bn: 'ফজরের ২ রাকাত সুন্নত খুবই গুরুত্বপূর্ণ (সুন্নতে মুয়াক্কাদাহ) — সূর্যোদয়ের আগেই পড়ে নিন।',
         en: 'The 2 Sunnah rakats of Fajr are strongly emphasized (Sunnah Mu\'akkadah) — pray before sunrise.',
         hi: 'फ़ज्र की २ सुन्नत रकअतें बहुत अहम हैं (सुन्नते मुअक्कदा) — सूरज निकलने से पहले पढ़ लें।'
-      },
-      surahs: {
-        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
-        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
-        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
       }
     },
     dhuhr: {
+      structure: {
+        bn: '৪ রাকাত সুন্নত, তারপর ৪ রাকাত ফরয, তারপর ২ রাকাত সুন্নত, তারপর ২ রাকাত নফল। ফরযের ২য় রাকাতের পর মাঝের বসায় শুধু তাশাহহুদ পড়ুন, তারপর দাঁড়িয়ে ৩য় ও ৪র্থ রাকাত (শুধু ফাতিহা) পড়ুন, তারপর শেষ বসা।',
+        en: '4 rakats Sunnah, then 4 rakats Fard, then 2 rakats Sunnah, then 2 rakats Nafl. In Fard, sit after the 2nd rakat for Tashahhud only, then stand for the 3rd and 4th rakats (Fatiha only), then the final sitting.',
+        hi: '४ रकअत सुन्नत, फिर ४ रकअत फ़र्ज़, फिर २ रकअत सुन्नत, फिर २ रकअत नफ़ल। फ़र्ज़ में दूसरी रकअत के बाद बीच के बैठने में सिर्फ़ तशह्हुद पढ़ें, फिर खड़े होकर तीसरी और चौथी रकअत (सिर्फ़ फ़ातिहा) पढ़ें, फिर आख़िरी बैठना।'
+      },
       note: {
         bn: 'ফরযের আগে ৪ রাকাত সুন্নতে মুয়াক্কাদাহ ও পরে ২ রাকাত সুন্নতে মুয়াক্কাদাহ পড়ুন। ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
         en: 'Pray 4 Sunnah Mu\'akkadah before the Fard and 2 after. In the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.',
         hi: 'फ़र्ज़ से पहले ४ सुन्नते मुअक्कदा और बाद में २ सुन्नते मुअक्कदा पढ़ें। फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
-      },
-      surahs: {
-        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
-        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
-        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
       }
     },
     asr: {
+      structure: {
+        bn: '৪ রাকাত সুন্নত (ঐচ্ছিক), তারপর ৪ রাকাত ফরয — ফরযের গঠন যোহরের মতো: ২য় রাকাতের পর মাঝের বসা (শুধু তাশাহহুদ), তারপর ৩য় ও ৪র্থ রাকাত (শুধু ফাতিহা), তারপর শেষ বসা।',
+        en: '4 rakats Sunnah (optional), then 4 rakats Fard — Fard follows the Dhuhr pattern: middle sitting after the 2nd rakat (Tashahhud only), then the 3rd and 4th rakats (Fatiha only), then the final sitting.',
+        hi: '४ रकअत सुन्नत (ऐच्छिक), फिर ४ रकअत फ़र्ज़ — फ़र्ज़ ज़ोहर जैसा है: दूसरी रकअत के बाद बीच का बैठना (सिर्फ़ तशह्हुद), फिर तीसरी और चौथी रकअत (सिर्फ़ फ़ातिहा), फिर आख़िरी बैठना।'
+      },
       note: {
         bn: 'আসরের ৪ রাকাত সুন্নত গাইরে মুয়াক্কাদাহ (ঐচ্ছিক)। সূর্যাস্তের মাকরুহ সময় শুরু হওয়ার আগেই আসর পড়ে নিন।',
         en: 'The 4 Sunnah rakats of Asr are Ghair Mu\'akkadah (optional). Pray Asr before the sunset makruh time begins.',
         hi: 'अस्र की ४ सुन्नत रकअतें ग़ैर मुअक्कदा (ऐच्छिक) हैं। सूरज डूबने के मकरूह समय से पहले अस्र पढ़ लें।'
-      },
-      surahs: {
-        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
-        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
-        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
       }
     },
     maghrib: {
+      structure: {
+        bn: '৩ রাকাত ফরয, তারপর ২ রাকাত সুন্নত, তারপর ২ রাকাত নফল। ফরযের ২য় রাকাতের পর মাঝের বসায় শুধু তাশাহহুদ পড়ুন, তারপর ৩য় রাকাত (শুধু ফাতিহা) পড়ে শেষ বসা।',
+        en: '3 rakats Fard, then 2 rakats Sunnah, then 2 rakats Nafl. In Fard, sit after the 2nd rakat for Tashahhud only, then pray the 3rd rakat (Fatiha only) and the final sitting.',
+        hi: '३ रकअत फ़र्ज़, फिर २ रकअत सुन्नत, फिर २ रकअत नफ़ल। फ़र्ज़ में दूसरी रकअत के बाद बीच के बैठने में सिर्फ़ तशह्हुद पढ़ें, फिर तीसरी रकअत (सिर्फ़ फ़ातिहा) पढ़कर आख़िरी बैठना।'
+      },
       note: {
         bn: 'মাগরিব সূর্যাস্তের পরপরই পড়ুন। ফরযের ৩য় রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
         en: 'Pray Maghrib soon after sunset. In the 3rd Fard rakat, recite only Surah Al-Fatiha.',
         hi: 'मग़रिब सूरज डूबते ही पढ़ लें। फ़र्ज़ की तीसरी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
-      },
-      surahs: {
-        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম ও সালামের আগের দোয়া।',
-        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim and the dua before salam.',
-        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम और सलाम से पहले की दुआ।'
       }
     },
     isha: {
+      structure: {
+        bn: '৪ রাকাত ফরয (যোহরের মতো), তারপর ২ রাকাত সুন্নত, তারপর ২ রাকাত নফল, তারপর ৩ রাকাত বিতর। বিতরের ১ম ও ২য় রাকাতে ফাতিহা + সূরা পড়ে বসুন (শুধু তাশাহহুদ), তারপর ৩য় রাকাতে ফাতিহা + সূরা পড়ে দোয়া কুনুত পড়ুন, তারপর রুকু ও সিজদা করে শেষ বসা।',
+        en: '4 rakats Fard (like Dhuhr), then 2 rakats Sunnah, then 2 rakats Nafl, then 3 rakats Witr. In Witr, recite Fatiha + a surah in the 1st and 2nd rakats and sit (Tashahhud only), then in the 3rd rakat recite Fatiha + a surah and then Dua Qunut, then ruku and sujud and the final sitting.',
+        hi: '४ रकअत फ़र्ज़ (ज़ोहर जैसा), फिर २ रकअत सुन्नत, फिर २ रकअत नफ़ल, फिर ३ रकअत वित्र। वित्र में पहली और दूसरी रकअत में फ़ातिहा + सूरह पढ़कर बैठें (सिर्फ़ तशह्हुद), फिर तीसरी रकअत में फ़ातिहा + सूरह पढ़कर दुआ-ए-क़ुनूत पढ़ें, फिर रुकू और सजदा करके आख़िरी बैठना।'
+      },
       note: {
         bn: 'বিতর ওয়াজিব — ৩য় রাকাতে সূরা ফাতিহা ও অন্য সূরার পর দোয়া কুনুত পড়ুন। ফরযের ৩য় ও ৪র্থ রাকাতে শুধু সূরা ফাতিহা পড়ুন।',
         en: 'Witr is Wajib — in the 3rd rakat, after Surah Al-Fatiha and another surah, recite Dua Qunut. In the 3rd and 4th Fard rakats, recite only Surah Al-Fatiha.',
         hi: 'वित्र वाजिब है — तीसरी रकअत में सूरह फ़ातिहा और सूरह के बाद दुआ-ए-क़ुनूत पढ़ें। फ़र्ज़ की तीसरी और चौथी रकअत में केवल सूरह फ़ातिहा पढ़ें।'
       },
-      surahs: {
-        bn: 'সূরা আল-ফাতিহা, সূরা আল-ইখলাস, সূরা আল-ফালাক, সূরা আন-নাস; সানা, তাশাহহুদ, দরুদে ইবরাহিম, দোয়া কুনুত ও সালামের আগের দোয়া।',
-        en: 'Surah Al-Fatiha, Surah Al-Ikhlas, Surah Al-Falaq, Surah An-Nas; Sana, Tashahhud, Darud-e-Ibrahim, Dua Qunut and the dua before salam.',
-        hi: 'सूरह अल-फ़ातिहा, सूरह अल-इख़लास, सूरह अल-फ़लक़, सूरह अन-नास; सना, तशह्हुद, दरूद-ए-इब्राहीम, दुआ-ए-क़ुनूत और सलाम से पहले की दुआ।'
+      extraSay: {
+        label: { bn: 'বিতরে দোয়া কুনুত', en: 'Dua Qunut in Witr', hi: 'वित्र में दुआ-ए-क़ुनूत' },
+        say: 'qunut'
       }
     }
   };
+
+  // ---- Prayer-position line art (hand-coded inline SVG, no faces) --------
+  // Side view, figure faces left, ground line at y=106. `man` shows the
+  // Hanafi male form; `woman` shows the female form (hijab arc, robe,
+  // arms close to the body, less bend in ruku, body close to the ground
+  // in sujud, legs folded to the right when sitting).
+  var GUIDE_SVGS = {
+    qiyam: {
+      man: '<circle cx="60" cy="15" r="8"/><line x1="60" y1="23" x2="60" y2="60"/><path d="M60 30 L57 49 L73 49"/><path d="M60 30 L63 49 L47 49"/><line x1="60" y1="60" x2="54" y2="104"/><line x1="60" y1="60" x2="66" y2="104"/><line x1="54" y1="104" x2="46" y2="104"/><line x1="66" y1="104" x2="58" y2="104"/>',
+      woman: '<circle cx="60" cy="15" r="8"/><path d="M50 18 Q47 3 60 3 Q73 3 70 18"/><path d="M52 28 L48 104"/><path d="M68 28 L72 104"/><line x1="48" y1="104" x2="72" y2="104"/><path d="M56 32 L60 44 L72 42"/><path d="M64 32 L60 44 L48 42"/>'
+    },
+    ruku: {
+      man: '<circle cx="28" cy="50" r="8"/><line x1="36" y1="54" x2="80" y2="52"/><line x1="80" y1="52" x2="76" y2="104"/><line x1="80" y1="52" x2="88" y2="104"/><line x1="76" y1="104" x2="68" y2="104"/><line x1="88" y1="104" x2="80" y2="104"/><line x1="40" y1="54" x2="70" y2="84"/><line x1="70" y1="84" x2="76" y2="88"/>',
+      woman: '<circle cx="34" cy="42" r="8"/><path d="M25 45 Q22 30 34 30 Q46 30 43 45"/><line x1="42" y1="47" x2="74" y2="72"/><line x1="74" y1="72" x2="78" y2="104"/><line x1="74" y1="72" x2="70" y2="104"/><line x1="78" y1="104" x2="70" y2="104"/><line x1="70" y1="104" x2="62" y2="104"/><line x1="44" y1="49" x2="68" y2="80"/>'
+    },
+    qawmah: {
+      man: '<circle cx="60" cy="15" r="8"/><line x1="60" y1="23" x2="60" y2="60"/><line x1="60" y1="30" x2="53" y2="58"/><line x1="60" y1="30" x2="67" y2="58"/><line x1="60" y1="60" x2="54" y2="104"/><line x1="60" y1="60" x2="66" y2="104"/><line x1="54" y1="104" x2="46" y2="104"/><line x1="66" y1="104" x2="58" y2="104"/>',
+      woman: '<circle cx="60" cy="15" r="8"/><path d="M50 18 Q47 3 60 3 Q73 3 70 18"/><path d="M52 28 L48 104"/><path d="M68 28 L72 104"/><line x1="48" y1="104" x2="72" y2="104"/><line x1="55" y1="32" x2="51" y2="58"/><line x1="65" y1="32" x2="69" y2="58"/>'
+    },
+    sujud: {
+      man: '<circle cx="24" cy="97" r="8"/><line x1="32" y1="92" x2="66" y2="72"/><line x1="40" y1="88" x2="54" y2="100"/><line x1="66" y1="72" x2="70" y2="98"/><line x1="70" y1="98" x2="82" y2="96"/><line x1="82" y1="96" x2="82" y2="84"/>',
+      woman: '<circle cx="26" cy="97" r="8"/><path d="M17 99 Q14 84 26 84 Q38 84 35 99"/><line x1="34" y1="94" x2="72" y2="88"/><line x1="38" y1="92" x2="60" y2="100"/><line x1="72" y1="88" x2="76" y2="102"/><line x1="76" y1="102" x2="88" y2="102"/>'
+    },
+    jalsa: {
+      man: '<circle cx="62" cy="40" r="8"/><line x1="62" y1="48" x2="62" y2="84"/><path d="M62 84 L52 100 L72 102"/><line x1="70" y1="88" x2="74" y2="102"/><line x1="74" y1="102" x2="74" y2="92"/><line x1="62" y1="54" x2="54" y2="80"/><line x1="62" y1="54" x2="70" y2="80"/>',
+      woman: '<circle cx="56" cy="40" r="8"/><path d="M46 43 Q43 28 56 28 Q69 28 66 43"/><line x1="56" y1="48" x2="56" y2="84"/><path d="M56 84 L78 94 L94 98"/><line x1="56" y1="54" x2="66" y2="82"/><line x1="56" y1="54" x2="72" y2="82"/>'
+    },
+    tashahhud: {
+      man: '<circle cx="62" cy="40" r="8"/><line x1="62" y1="48" x2="62" y2="84"/><path d="M62 84 L52 100 L72 102"/><line x1="70" y1="88" x2="74" y2="102"/><line x1="74" y1="102" x2="74" y2="92"/><line x1="62" y1="54" x2="54" y2="80"/><line x1="62" y1="54" x2="70" y2="80"/><line x1="70" y1="80" x2="77" y2="68"/>',
+      woman: '<circle cx="56" cy="40" r="8"/><path d="M46 43 Q43 28 56 28 Q69 28 66 43"/><line x1="56" y1="48" x2="56" y2="84"/><path d="M56 84 L78 94 L94 98"/><line x1="56" y1="54" x2="66" y2="82"/><line x1="56" y1="54" x2="72" y2="82"/><line x1="72" y1="82" x2="79" y2="70"/>'
+    }
+  };
+
+  function guideSvg(pos, gender) {
+    var inner = (GUIDE_SVGS[pos] && GUIDE_SVGS[pos][gender]) || '';
+    if (!inner) return '';
+    return '<svg class="guide-fig-svg" viewBox="0 0 120 120" data-pos="' + pos + '" data-gender="' + gender + '" role="img" aria-label="' + esc(pos) + '">' +
+      inner + '<line x1="10" y1="106" x2="110" y2="106" stroke-width="2" opacity="0.45"/></svg>';
+  }
 
   var METHOD_TITLES = {
     BANGLADESH_KARACHI: { bn: 'ইসলামিক ফাউন্ডেশন / করাচি', en: 'Islamic Foundation / Karachi', hi: 'इस्लामिक फ़ाउंडेशन / कराची' },
@@ -757,21 +1030,76 @@
     $('sideTimes').innerHTML = html;
   }
 
-  // Prayer guide modal (Fix 3).
-  function openPrayerGuide(key) {
+  // Prayer guide modal — beginner step-by-step lessons with illustrations.
+  var guideGender = 'man';   // 'man' | 'woman' — switches the illustrations
+  var currentGuideKey = null;
+
+  function guideSayCard(id) {
+    var s = GUIDE_SAY[id];
+    if (!s) return '';
+    return '<div class="guide-say"><p class="guide-ar">' + esc(s.ar) + '</p>' +
+      '<p class="guide-tr"><span class="guide-label-inline">' + esc(t('transliterationLabel')) + '</span> ' + esc(s.tr) + '</p>' +
+      '<p class="guide-mean"><span class="guide-label-inline">' + esc(t('translationLabel')) + '</span> ' + esc(s.mean[lang] || s.mean.en) + '</p></div>';
+  }
+
+  function renderGuideBody(key) {
     var g = PRAYER_GUIDES[key];
     if (!g) return;
-    $('guideTitle').textContent = t(key) + ' — ' + t('howToPray');
-    var steps = GUIDE_STEPS[lang] || GUIDE_STEPS.en;
-    var html = '<p class="guide-rakat"><span class="guide-label">' + esc(t('guideRakat')) + '</span> ' +
-      esc(t(key + 'Rakat')) + '</p>' +
-      '<p class="guide-label">' + esc(t('guideSteps')) + '</p>' +
-      '<ol class="guide-steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="guide-label">' + esc(t('guideSurahs')) + '</p>' +
-      '<p class="guide-text">' + esc(g.surahs[lang] || g.surahs.en) + '</p>' +
-      '<p class="guide-label">' + esc(t('guideNote')) + '</p>' +
-      '<p class="guide-text">' + esc(g.note[lang] || g.note.en) + '</p>';
+    var L = lang;
+    var html = '';
+    // Man / woman illustration toggle.
+    html += '<div class="guide-gender" role="group" aria-label="' + esc(t('guideGender')) + '">' +
+      '<button type="button" class="guide-gender-btn' + (guideGender === 'man' ? ' active' : '') + '" data-gender="man">' + esc(t('guideMan')) + '</button>' +
+      '<button type="button" class="guide-gender-btn' + (guideGender === 'woman' ? ' active' : '') + '" data-gender="woman">' + esc(t('guideWoman')) + '</button></div>';
+    // Rakats.
+    html += '<p class="guide-rakat"><span class="guide-label">' + esc(t('guideRakat')) + '</span> ' +
+      esc(t(key + 'Rakat')) + '</p>';
+    // Before you start: wudu + niyyah.
+    html += '<p class="guide-label">' + esc(t('guideBefore')) + '</p>' +
+      '<p class="guide-sublabel">' + esc(t('guideWudu')) + '</p>' +
+      '<ol class="guide-sublist">' + (GUIDE_WUDU[L] || GUIDE_WUDU.en).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<p class="guide-text">' + esc(GUIDE_WUDU_NOTE[L] || GUIDE_WUDU_NOTE.en) + '</p>' +
+      '<p class="guide-sublabel">' + esc(t('guideNiyyah')) + '</p>' +
+      '<p class="guide-text">' + esc((GUIDE_NIYYAH[L] || GUIDE_NIYYAH.en).replace('{prayer}', t(key))) + '</p>';
+    // The lesson, step by step.
+    html += '<p class="guide-label">' + esc(t('guideLesson')) + '</p>';
+    GUIDE_LESSON.forEach(function (st, i) {
+      html += '<div class="guide-step">' +
+        '<div class="guide-step-head"><span class="guide-step-num">' + digits(i + 1) + '</span>' +
+        '<h3 class="guide-step-title">' + esc(st.title[L] || st.title.en) + '</h3></div>';
+      if (st.pos) {
+        html += '<div class="guide-fig">' + guideSvg(st.pos, guideGender) +
+          '<p class="guide-fig-cap">' + esc(t('pos_' + st.pos)) + '</p></div>';
+      }
+      html += '<p class="guide-text">' + esc(st.body[L] || st.body.en) + '</p>';
+      if (st.woman && guideGender === 'woman') {
+        html += '<p class="guide-woman-note"><span class="guide-label-inline">' + esc(t('guideForWomen')) + '</span> ' + esc(st.woman[L] || st.woman.en) + '</p>';
+      }
+      (st.say || []).forEach(function (id) { html += guideSayCard(id); });
+      if (st.note) html += '<p class="guide-note-text">' + esc(st.note[L] || st.note.en) + '</p>';
+      html += '</div>';
+    });
+    // How the rakats fit together for this prayer.
+    html += '<p class="guide-label">' + esc(t('guideStructure')) + '</p>' +
+      '<p class="guide-text">' + esc(g.structure[L] || g.structure.en) + '</p>';
+    if (g.extraSay) {
+      html += '<p class="guide-label">' + esc(g.extraSay.label[L] || g.extraSay.label.en) + '</p>' +
+        guideSayCard(g.extraSay.say);
+    }
+    // Common mistakes.
+    html += '<p class="guide-label">' + esc(t('guideMistakes')) + '</p>' +
+      '<ul class="guide-mistakes">' + (GUIDE_MISTAKES[L] || GUIDE_MISTAKES.en).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    // Per-prayer note.
+    html += '<p class="guide-label">' + esc(t('guideNote')) + '</p>' +
+      '<p class="guide-text">' + esc(g.note[L] || g.note.en) + '</p>';
     $('guideBody').innerHTML = html;
+  }
+
+  function openPrayerGuide(key) {
+    if (!PRAYER_GUIDES[key]) return;
+    currentGuideKey = key;
+    $('guideTitle').textContent = t(key) + ' — ' + t('howToPray');
+    renderGuideBody(key);
     $('guideModal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -1920,6 +2248,12 @@
     });
     $('guideCloseBtn').addEventListener('click', closePrayerGuide);
     $('guideOverlay').addEventListener('click', closePrayerGuide);
+    $('guideBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('.guide-gender-btn');
+      if (!btn || !currentGuideKey) return;
+      guideGender = btn.getAttribute('data-gender') === 'woman' ? 'woman' : 'man';
+      renderGuideBody(currentGuideKey);
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('guideModal').hidden) closePrayerGuide();
     });
