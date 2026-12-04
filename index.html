@@ -101,6 +101,8 @@
           </div>
         </div>
         <div id="dailyAyahs"></div>
+        <p class="q-reciter" id="dailyReciter"></p>
+        <p class="audio-status q-status" id="quranAudioStatus" hidden></p>
         <p class="passage-note" id="passageNote" hidden></p>
         <button type="button" class="share-btn" id="shareAyahBtn">📤 <span id="shareAyahText"></span></button>
         <p class="share-feedback" id="shareFeedback" hidden></p>
@@ -121,6 +123,7 @@
           <h2 class="reader-name" id="readerName"></h2>
           <p class="reader-meta" id="readerMeta"></p>
           <p class="reader-partial" id="readerPartial" hidden></p>
+          <p class="reader-reciter" id="readerReciter"></p>
         </div>
         <div class="font-row">
           <span class="font-label" id="fontLabel"></span>
@@ -133,6 +136,7 @@
           </div>
         </div>
         <div id="readerAyahs"></div>
+        <p class="audio-status q-status" id="readerAudioStatus" hidden></p>
       </div>
     </div>
   </section>
@@ -259,7 +263,37 @@
       </div>
     </div>
   </section>
+
+  <!-- Desktop side panel (Fix 2): today at a glance + quick links.
+       Hidden on mobile; on >=1024px it fills the right column. -->
+  <aside class="side-panel" id="sidePanel" aria-label="Today">
+    <div class="side-card reveal">
+      <h2 class="side-title" id="sideTitle"></h2>
+      <p class="side-hijri" id="sideHijri"></p>
+      <div class="side-times" id="sideTimes"></div>
+    </div>
+    <div class="side-card reveal" style="--reveal-delay:80ms">
+      <h2 class="side-title" id="sideLinksTitle"></h2>
+      <div class="side-links">
+        <button type="button" class="side-link" data-goto="quran" id="sideLinkQuran"></button>
+        <button type="button" class="side-link" data-goto="hadith" id="sideLinkHadith"></button>
+        <button type="button" class="side-link" data-goto="dua" id="sideLinkDua"></button>
+      </div>
+    </div>
+  </aside>
 </main>
+
+<!-- Prayer guide modal (Fix 3) -->
+<div class="guide-modal" id="guideModal" hidden>
+  <div class="guide-overlay" id="guideOverlay"></div>
+  <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="guide-head">
+      <h2 class="guide-title" id="guideTitle"></h2>
+      <button type="button" class="guide-close" id="guideCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="guide-body" id="guideBody"></div>
+  </div>
+</div>
 
 <footer class="app-footer">
   <p id="footerText">নূর বাংলা — নামাজ, কুরআন, হাদিস ও দোয়া</p>
