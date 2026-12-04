@@ -588,6 +588,30 @@ body {
   box-shadow: 0 3px 10px rgba(201, 162, 39, 0.35);
 }
 
+.prayer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: none;
+}
+
+.guide-btn {
+  border: 1.5px solid var(--gold-500);
+  background: var(--gold-100);
+  color: var(--gold-700);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.guide-btn:hover { background: var(--grad-gold); color: #231a00; transform: translateY(-1px); }
+
 /* ---------- Sehri / Iftar ---------- */
 
 .sehri-iftar {
@@ -626,6 +650,76 @@ body {
   color: var(--muted);
   text-align: center;
 }
+
+/* ---------- Prayer guide modal (Fix 3) ---------- */
+
+.guide-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.guide-modal[hidden] { display: none; }
+
+.guide-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 36, 26, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.guide-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--card-solid);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(4, 36, 26, 0.45);
+  padding: 20px 20px 24px;
+  animation: fadein 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.guide-title { margin: 0; font-size: 1.25rem; color: var(--emerald-900); }
+
+.guide-close {
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--emerald-900);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+  transition: all 0.2s ease;
+}
+
+.guide-close:hover { border-color: var(--gold-500); transform: translateY(-1px); }
+
+.guide-body { padding-top: 6px; }
+
+.guide-label {
+  margin: 16px 0 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--emerald-800);
+}
+
+.guide-rakat { margin: 14px 0 0; font-size: 1.05rem; color: var(--ink); }
+
+.guide-steps { margin: 0; padding-left: 22px; line-height: 1.8; }
+.guide-steps li { margin-bottom: 6px; }
+
+.guide-text { margin: 0; line-height: 1.75; }
 
 /* ---------- Coming soon / footer ---------- */
 
@@ -797,6 +891,48 @@ body {
   font-size: 0.8rem;
   opacity: 0.75;
   margin-top: 4px;
+}
+
+/* Quran recitation (Fix 1): compact gold play button — readable on the
+   dark daily-ayah card and on the light surah reader alike. */
+.q-audio-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+
+.q-play-btn {
+  border: none;
+  background: var(--grad-gold);
+  color: #231a00;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.q-play-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(201, 162, 39, 0.5); }
+
+.q-play-btn.playing {
+  background: var(--grad-emerald-soft);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 74, 53, 0.4);
+}
+
+.q-reciter {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+.reader-reciter { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+/* Light-card variant of the audio status (surah reader). */
+#quranReaderView .audio-status {
+  color: var(--emerald-900);
+  background: var(--emerald-100);
+  border-color: var(--line);
 }
 
 .passage-note {
@@ -1608,6 +1744,79 @@ body {
   .content { padding: 20px 16px 36px; }
   .waqt-name { font-size: 2.3rem; }
   .tab-bar { width: calc(100% - 32px); }
+}
+
+/* ---------- Desktop side panel (Fix 2) ----------
+   Mobile: single column, side panel hidden. Desktop (>=1024px): the
+   content widens to ~1200px and the layout becomes two columns — the
+   tab panel on the left, a quick-glance side panel on the right. */
+
+.side-panel { display: none; }
+
+.side-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.side-card:first-child { margin-top: 4px; }
+
+.side-title { margin: 0; font-size: 1.08rem; color: var(--emerald-900); }
+
+.side-hijri { margin: 6px 0 0; font-size: 0.95rem; color: var(--gold-700); font-weight: 700; }
+
+.side-times { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+
+.side-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--line);
+}
+
+.side-time.is-next { border-color: var(--gold-500); background: var(--gold-100); }
+.side-time.is-current { border-color: var(--emerald-600); background: var(--emerald-100); }
+
+.side-time-name { font-weight: 700; color: var(--emerald-900); }
+.side-time-val { font-weight: 700; color: var(--emerald-900); font-variant-numeric: tabular-nums; }
+
+.side-links { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+.side-link {
+  border: 1.5px solid var(--emerald-600);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--emerald-800);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.98rem;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.side-link:hover { background: var(--grad-emerald-soft); color: #fff; border-color: transparent; transform: translateY(-1px); }
+
+@media (min-width: 1024px) {
+  .header-inner, .tab-bar, .content { max-width: 1200px; }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+  }
+  .tab-panel { grid-column: 1; grid-row: 1; min-width: 0; }
+  .side-panel { display: block; grid-column: 2; grid-row: 1; }
 }
 
 /* ---------- Scroll reveal (IntersectionObserver, js/reveal.js) ----------
