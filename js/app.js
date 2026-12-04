@@ -76,6 +76,8 @@
       dailyHadithTitle: 'নূর বাংলা আজকের হাদিস — {source} • {hijri}',
       playAudio: '▶ শুনুন',
       pauseAudio: '⏸ থামান',
+      playWholeSurah: '▶ পুরো সূরা শুনুন',
+      stopWholeSurah: '⏸ থামান',
       audioLoading: 'অডিও লোড হচ্ছে…',
       audioComingSoon: 'অডিও শীঘ্রই আসছে',
       shareHadith: 'শেয়ার করুন',
@@ -186,6 +188,8 @@
       dailyHadithTitle: "Nur Bangla Today's Hadith — {source} • {hijri}",
       playAudio: '▶ Listen',
       pauseAudio: '⏸ Pause',
+      playWholeSurah: '▶ Listen to whole Surah',
+      stopWholeSurah: '⏸ Stop',
       audioLoading: 'Loading audio…',
       audioComingSoon: 'Audio coming soon',
       shareHadith: 'Share',
@@ -296,6 +300,8 @@
       dailyHadithTitle: 'नूर बांग्ला आज की हदीस — {source} • {hijri}',
       playAudio: '▶ सुनें',
       pauseAudio: '⏸ रोकें',
+      playWholeSurah: '▶ पूरी सूरह सुनें',
+      stopWholeSurah: '⏸ रोकें',
       audioLoading: 'ऑडियो लोड हो रहा है…',
       audioComingSoon: 'ऑडियो जल्द आ रहा है',
       shareHadith: 'शेयर करें',
@@ -510,6 +516,7 @@
   // ---- Quran audio (Fix 1) state --------------------------------------------
   var quranAudio = null;        // one shared <audio> element for ayah recitation
   var quranPlayingKey = null;   // 's049a003' currently loaded, else null
+  var surahPlay = null;         // {surah, ayahs:[nums], index} while whole-surah playback is active
 
   try {
     var savedSpeed = parseFloat(localStorage.getItem('nur-hadith-speed'));
@@ -820,7 +827,10 @@
     opts = opts || {};
     var num = entry.ayah || entry.number;
     var tr = NurQuran.translationFor(entry, lang);
-    var html = '<div class="q-ayah reveal' + (opts.isDaily ? ' is-daily' : '') + '">' +
+    var sNum0 = entry.surah || opts.surah;
+    var aNum0 = entry.ayah || entry.number;
+    var html = '<div class="q-ayah reveal' + (opts.isDaily ? ' is-daily' : '') + '"' +
+      ((sNum0 && aNum0) ? ' data-key="s' + pad3(sNum0) + 'a' + pad3(aNum0) + '"' : '') + '>' +
       '<p class="q-arabic" dir="rtl" lang="ar">' + esc(entry.arabic) + '</p>' +
       '<p class="q-trans"><span class="q-ayah-num">' + digits(num) + '</span>' + esc(tr.text);
     if (tr.fallback) {
@@ -987,12 +997,14 @@
   }
 
   function openSurah(number) {
+    if (surahPlay && surahPlay.surah !== number) { stopQuranAudio(); endSurahMode(); }
     readerSurah = number;
     renderQuran();
     $('quranReaderView').scrollIntoView();
   }
 
   function closeReader() {
+    if (surahPlay) { stopQuranAudio(); endSurahMode(); }
     readerSurah = null;
     renderQuran();
   }
@@ -1365,7 +1377,7 @@
   function playHadith(id, context) {
     if (!id) return;
     // One audio at a time: stop any Quran recitation first.
-    if (quranAudio && quranPlayingKey) stopQuranAudio();
+    if (quranAudio && quranPlayingKey) { stopQuranAudio(); endSurahMode(); }
     var a = getAudio();
     if (audioPlayingId === id) {
       if (a.paused) {
@@ -1421,6 +1433,7 @@
       quranAudio = new Audio();
       quranAudio.preload = 'none';
       quranAudio.addEventListener('ended', function () {
+        if (surahPlay) { advanceSurahPlayback(); return; }
         quranPlayingKey = null;
         updateQuranPlayButtons();
       });
@@ -1428,6 +1441,12 @@
       quranAudio.addEventListener('pause', updateQuranPlayButtons);
       quranAudio.addEventListener('error', function () {
         if (!quranPlayingKey) return;
+        if (surahPlay) {
+          // Skip a broken file and continue with the next ayah; if it was
+          // the last one, surah mode ends and the status is shown.
+          if (!advanceSurahPlayback()) setQuranAudioStatus(t('audioComingSoon'));
+          return;
+        }
         quranPlayingKey = null;
         updateQuranPlayButtons();
         setQuranAudioStatus(t('audioComingSoon'));
@@ -1462,12 +1481,103 @@
     updateQuranPlayButtons();
   }
 
+  // ---- Whole-surah playback ----------------------------------------------
+  // One tap plays the open surah from its first ayah to its last; the
+  // 'ended' event advances to the next ayah. Tapping the surah button
+  // again, tapping any single-ayah play button, or starting hadith audio
+  // ends surah mode.
+
+  function endSurahMode() {
+    if (!surahPlay) return;
+    surahPlay = null;
+    updateSurahPlayButton();
+  }
+
+  function updateSurahPlayButton() {
+    var btn = $('readerSurahPlayBtn');
+    if (!btn) return;
+    var active = !!surahPlay;
+    btn.textContent = active ? t('stopWholeSurah') : t('playWholeSurah');
+    btn.classList.toggle('playing', active);
+    btn.hidden = readerSurah === null;
+  }
+
+  // Load + play one ayah, without toggling and without touching surah mode.
+  // Used by playQuranAyah for a fresh ayah and by advanceSurahPlayback.
+  function startQuranAyah(surah, ayah) {
+    surah = parseInt(surah, 10);
+    ayah = parseInt(ayah, 10);
+    if (!surah || !ayah) return;
+    var key = 's' + pad3(surah) + 'a' + pad3(ayah);
+    var a = getQuranAudio();
+    // One audio at a time: stop any hadith audio first.
+    if (audio && audioPlayingId) stopAudio();
+    stopQuranAudio();
+    hideQuranAudioStatus();
+    quranPlayingKey = key;
+    a.src = NurQuran.audioUrl(surah, ayah);
+    setQuranAudioStatus(t('audioLoading'));
+    a.play().then(function () {
+      hideQuranAudioStatus();
+      updateQuranPlayButtons();
+    }).catch(function () {
+      // The error event normally handles load failures; if play() rejected
+      // with a media error already set, skip to the next ayah in surah
+      // mode, otherwise reset the button state.
+      if (quranPlayingKey === key && a.error) {
+        if (surahPlay) {
+          if (!advanceSurahPlayback()) setQuranAudioStatus(t('audioComingSoon'));
+        } else {
+          quranPlayingKey = null;
+          updateQuranPlayButtons();
+          setQuranAudioStatus(t('audioComingSoon'));
+        }
+      }
+    });
+    updateQuranPlayButtons();
+  }
+
+  // Move to the next ayah of the surah; returns false when finished.
+  function advanceSurahPlayback() {
+    if (!surahPlay) return false;
+    surahPlay.index += 1;
+    if (surahPlay.index >= surahPlay.ayahs.length) {
+      endSurahMode();
+      quranPlayingKey = null; // nothing is playing once the surah has ended
+      updateQuranPlayButtons();
+      return false;
+    }
+    startQuranAyah(surahPlay.surah, surahPlay.ayahs[surahPlay.index]);
+    return true;
+  }
+
+  function toggleWholeSurah() {
+    if (readerSurah === null) return;
+    if (surahPlay) {
+      stopQuranAudio();
+      endSurahMode();
+      return;
+    }
+    var s = NurQuran.getSurah(readerSurah);
+    if (!s || !s.ayahs || !s.ayahs.length) return;
+    var nums = s.ayahs.map(function (a) { return a.number; });
+    surahPlay = { surah: s.number, ayahs: nums, index: 0 };
+    updateSurahPlayButton();
+    startQuranAyah(s.number, nums[0]);
+  }
+
   function updateQuranPlayButtons() {
     document.querySelectorAll('.q-play-btn').forEach(function (btn) {
       var isPlaying = quranAudio && quranPlayingKey === btn.getAttribute('data-key') && !quranAudio.paused;
       btn.textContent = isPlaying ? t('pauseAudio') : t('playAudio');
       btn.classList.toggle('playing', !!isPlaying);
     });
+    // Highlight the ayah that is playing right now.
+    document.querySelectorAll('.q-ayah[data-key]').forEach(function (el) {
+      var playing = quranAudio && quranPlayingKey === el.getAttribute('data-key') && !quranAudio.paused;
+      el.classList.toggle('q-playing', !!playing);
+    });
+    updateSurahPlayButton();
   }
 
   function playQuranAyah(surah, ayah) {
@@ -1482,26 +1592,9 @@
       updateQuranPlayButtons();
       return;
     }
-    // One audio at a time: stop any hadith audio first.
-    if (audio && audioPlayingId) stopAudio();
-    stopQuranAudio();
-    hideQuranAudioStatus();
-    quranPlayingKey = key;
-    a.src = NurQuran.audioUrl(surah, ayah);
-    setQuranAudioStatus(t('audioLoading'));
-    a.play().then(function () {
-      hideQuranAudioStatus();
-      updateQuranPlayButtons();
-    }).catch(function () {
-      // The error event normally handles load failures; if play() rejected
-      // with a media error already set, reset the button state.
-      if (quranPlayingKey === key && a.error) {
-        quranPlayingKey = null;
-        updateQuranPlayButtons();
-        setQuranAudioStatus(t('audioComingSoon'));
-      }
-    });
-    updateQuranPlayButtons();
+    // A single-ayah tap cancels whole-surah mode.
+    if (surahPlay) endSurahMode();
+    startQuranAyah(surah, ayah);
   }
 
   // Share exactly ONE hadith — the single-item rule.
@@ -1851,6 +1944,7 @@
     });
     $('shareAyahBtn').addEventListener('click', shareDailyAyah);
     $('quranBackBtn').addEventListener('click', closeReader);
+    $('readerSurahPlayBtn').addEventListener('click', toggleWholeSurah);
     $('surahList').addEventListener('click', function (e) {
       var row = e.target.closest('.surah-row');
       if (row) openSurah(parseInt(row.getAttribute('data-surah'), 10));
