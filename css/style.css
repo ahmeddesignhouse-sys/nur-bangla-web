@@ -692,6 +692,14 @@ body {
   text-align: center;
 }
 
+/* Makruh times line (Item 1, Dec 2026): one line under the timetable. */
+.makruh-line {
+  margin: 10px 2px 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ---------- Prayer guide modal (Fix 3) ---------- */
 
 .guide-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
