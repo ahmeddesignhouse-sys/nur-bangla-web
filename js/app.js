@@ -20,9 +20,11 @@
       district: 'জেলা',
       gpsBtn: 'আমার অবস্থান ব্যবহার করুন (GPS)',
       gpsLocating: 'অবস্থান খুঁজছি…',
-      gpsDenied: 'অবস্থান পাওয়া যায়নি। ঢাকার সময় দেখানো হচ্ছে।',
-      gpsUnsupported: 'এই ব্রাউজারে GPS সমর্থিত নয়। ঢাকার সময় দেখানো হচ্ছে।',
-      gpsTimeout: 'অবস্থান পেতে দেরি হচ্ছে। ঢাকার সময় দেখানো হচ্ছে।',
+      gpsDenied: 'অবস্থান পাওয়া যায়নি। {place} দেখানো হচ্ছে।',
+      gpsUnsupported: 'এই ব্রাউজারে GPS সমর্থিত নয়। {place} দেখানো হচ্ছে।',
+      gpsTimeout: 'অবস্থান পেতে দেরি হচ্ছে। {place} দেখানো হচ্ছে।',
+      gpsPlaceDistrict: '{name} জেলার সময়',
+      gpsPlaceGps: 'আগের GPS অবস্থানের সময়',
       locationDistrict: 'জেলা',
       locationGps: 'GPS অবস্থান',
       currentWaqt: 'বর্তমান ওয়াক্ত',
@@ -152,9 +154,11 @@
       district: 'District',
       gpsBtn: 'Use my location (GPS)',
       gpsLocating: 'Locating…',
-      gpsDenied: 'Location unavailable. Showing Dhaka times.',
-      gpsUnsupported: 'GPS is not supported in this browser. Showing Dhaka times.',
-      gpsTimeout: 'Location request timed out. Showing Dhaka times.',
+      gpsDenied: 'Location unavailable. Showing {place}.',
+      gpsUnsupported: 'GPS is not supported in this browser. Showing {place}.',
+      gpsTimeout: 'Location request timed out. Showing {place}.',
+      gpsPlaceDistrict: '{name} district times',
+      gpsPlaceGps: 'your previous GPS location times',
       locationDistrict: 'District',
       locationGps: 'GPS location',
       currentWaqt: 'Current Waqt',
@@ -284,9 +288,11 @@
       district: 'ज़िला',
       gpsBtn: 'मेरी लोकेशन उपयोग करें (GPS)',
       gpsLocating: 'लोकेशन खोजी जा रही है…',
-      gpsDenied: 'लोकेशन उपलब्ध नहीं है। ढाका का समय दिखाया जा रहा है।',
-      gpsUnsupported: 'इस ब्राउज़र में GPS समर्थित नहीं है। ढाका का समय दिखाया जा रहा है।',
-      gpsTimeout: 'लोकेशन अनुरोध का समय समाप्त हो गया। ढाका का समय दिखाया जा रहा है।',
+      gpsDenied: 'लोकेशन उपलब्ध नहीं है। {place} दिखाया जा रहा है।',
+      gpsUnsupported: 'इस ब्राउज़र में GPS समर्थित नहीं है। {place} दिखाया जा रहा है।',
+      gpsTimeout: 'लोकेशन अनुरोध का समय समाप्त हो गया। {place} दिखाया जा रहा है।',
+      gpsPlaceDistrict: '{name} ज़िले का समय',
+      gpsPlaceGps: 'पिछली GPS लोकेशन का समय',
       locationDistrict: 'ज़िला',
       locationGps: 'GPS लोकेशन',
       currentWaqt: 'वर्तमान वक़्त',
@@ -2189,11 +2195,27 @@
     renderWaqtAndCountdown();
   }
 
+  // Where the shown times come from (Item 2, Dec 2026): the LAST SELECTED
+  // district (or the previous GPS location) — never "Dhaka" unless Dhaka
+  // is the district actually selected. Message text only; no district
+  // logic changes.
+  function gpsFallbackPlace() {
+    if (location.type === 'district') {
+      var d = districts.find(function (x) { return x.id === location.districtId; });
+      var name = d ? (lang === 'bn' ? d.nameBn : d.nameEn) : location.districtId;
+      return template('gpsPlaceDistrict', { name: name });
+    }
+    return t('gpsPlaceGps');
+  }
+  function gpsFallbackMessage(key) {
+    return template(key, { place: gpsFallbackPlace() });
+  }
+
   function useGps() {
     var errEl = $('gpsError');
     errEl.hidden = true;
     if (!('geolocation' in navigator)) {
-      errEl.textContent = t('gpsUnsupported');
+      errEl.textContent = gpsFallbackMessage('gpsUnsupported');
       errEl.hidden = false;
       return;
     }
@@ -2209,9 +2231,10 @@
       },
       function (err) {
         $('gpsBtnText').textContent = t('gpsBtn');
-        errEl.textContent = (err && err.code === err.TIMEOUT) ? t('gpsTimeout') : t('gpsDenied');
+        errEl.textContent = gpsFallbackMessage((err && err.code === err.TIMEOUT) ? 'gpsTimeout' : 'gpsDenied');
         errEl.hidden = false;
-        // Keep the previous location (default Dhaka) — nothing else changes.
+        // Keep the previous location (last selected district / previous
+        // GPS location) — nothing else changes.
       },
       { timeout: 10000, maximumAge: 600000 }
     );
