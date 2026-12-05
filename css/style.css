@@ -1886,6 +1886,26 @@ body {
 .br-item { padding: 16px 0 6px; }
 .br-item + .br-item { border-top: 1px solid var(--line); }
 
+/* Book Reader audio (Item 8, Dec 2026): small gold play button per row. */
+.br-audio-row { margin-top: 10px; }
+
+.br-play-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--grad-gold);
+  color: #231a00;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(201, 162, 39, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.br-play-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(201, 162, 39, 0.5); }
+.br-play-btn:active { transform: translateY(0); }
+
 .br-head {
   margin: 0;
   font-size: 0.95rem;
