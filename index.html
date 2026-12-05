@@ -299,6 +299,33 @@
   </div>
 </div>
 
+<!-- Share sheet (Item 4, Dec 2026): the app's own per-platform share sheet,
+     used on desktop where navigator.share does not exist. Mobile keeps the
+     native share sheet. Intents/links only — no auto-posting, no logins,
+     no APIs. YouTube appears for video shares only (hidden otherwise). -->
+<div class="share-modal" id="shareModal" hidden>
+  <div class="share-overlay" id="shareOverlay"></div>
+  <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle">
+    <div class="share-head">
+      <h2 class="share-title" id="shareSheetTitle"></h2>
+      <button type="button" class="share-close" id="shareSheetCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <p class="share-note" id="shareSheetNote"></p>
+    <pre class="share-preview" id="shareSheetPreview"></pre>
+    <div class="share-platforms" id="sharePlatforms">
+      <button type="button" class="share-platform-btn platform-whatsapp" data-platform="whatsapp">WhatsApp</button>
+      <button type="button" class="share-platform-btn platform-facebook" data-platform="facebook">Facebook</button>
+      <button type="button" class="share-platform-btn platform-messenger" data-platform="messenger">Messenger</button>
+      <button type="button" class="share-platform-btn platform-instagram" data-platform="instagram">Instagram</button>
+      <button type="button" class="share-platform-btn platform-x" data-platform="x">X</button>
+      <button type="button" class="share-platform-btn platform-telegram" data-platform="telegram">Telegram</button>
+      <button type="button" class="share-platform-btn platform-youtube" data-platform="youtube" id="shareYoutubeBtn" hidden>YouTube</button>
+    </div>
+    <button type="button" class="share-copy-btn" id="shareSheetCopyBtn"></button>
+    <p class="share-feedback" id="shareSheetFeedback" hidden></p>
+  </div>
+</div>
+
 <footer class="app-footer">
   <p id="footerText">নূর বাংলা — নামাজ, কুরআন, হাদিস ও দোয়া</p>
 </footer>
