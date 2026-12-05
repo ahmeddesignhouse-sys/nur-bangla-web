@@ -10,11 +10,11 @@
  * - Only 18 surahs are bundled (Al-Fatiha, Ayat al-Kursi only from
  *   Al-Baqarah, Al-Mulk first 5, and short surahs 93-114). This is NOT
  *   the full 114-surah Quran; the UI says so.
- * - There is NO Hindi Quran translation in the surah data. When the UI
- *   language is Hindi, translationFor() returns the English translation
- *   with fallback=true so the UI can label it "Translation: English".
- *   (The catalog/expansion files do carry hindi fields; they are NOT
- *   used, per the Phase 2 spec — see the report for details.)
+ * - Hindi translations for the surah reader come from the catalog /
+ *   expansion files (Item 3, Dec 2026): 91 of the 96 reader ayahs carry
+ *   a real Hindi translation. The 5 that do not (93:1, 93:2, 103:1,
+ *   106:1, 109:1) fall back to English with the "Translation: English"
+ *   label. No Hindi translation is ever invented.
  * - The expansion file holds NEIGHBOURING ayahs around catalog ayahs,
  *   not the catalog ayah itself (verified: 0 of 1,095 catalog ayahs
  *   appear in it). A passage is therefore the catalog ayah plus the
@@ -91,7 +91,20 @@
     return m ? { surah: parseInt(m[1], 10), ayah: parseInt(m[2], 10) } : null;
   }
 
-  function mergeSurahs(bnData, enData) {
+  // Hindi translation for a reader ayah, if one exists in the catalog or
+  // the expansion file (Item 3, Dec 2026). Catalog first (parsed
+  // "Surah Name S:A" from sourceEn), then expansion (numeric surah/ayah).
+  // '' when none exists — the reader then falls back to English with the
+  // "Translation: English" label. Nothing is invented.
+  function hindiForReader(surahNum, ayahNum) {
+    var cat = (catalogBySurah[surahNum] || {})[ayahNum];
+    if (cat && cat.hindi) return cat.hindi;
+    var exp = (expansionBySurah[surahNum] || {})[ayahNum];
+    if (exp && exp.hindi) return exp.hindi;
+    return '';
+  }
+
+  function mergeSurahs(bnData, enData, hindiFor) {
     var enByNumber = {};
     (enData.surahs || []).forEach(function (s) { enByNumber[s.number] = s; });
     return (bnData.surahs || []).map(function (bnSurah) {
@@ -104,7 +117,8 @@
           number: a.number,
           arabic: a.arabic || '',
           bangla: a.bangla || '',
-          english: enAyah.english || ''
+          english: enAyah.english || '',
+          hindi: hindiFor ? (hindiFor(bnSurah.number, a.number) || '') : ''
         };
       });
       return {
@@ -128,7 +142,6 @@
       fetchJson(DATA_FILES.catalog),
       fetchJson(DATA_FILES.expansion)
     ]).then(function (results) {
-      surahs = mergeSurahs(results[0], results[1]);
       catalog = results[2] || [];
       var expansion = results[3] || [];
 
@@ -147,6 +160,10 @@
         if (!expansionBySurah[s]) expansionBySurah[s] = {};
         expansionBySurah[s][a] = normalize(entry, s, a);
       });
+
+      // Reader surahs merge LAST so their ayahs can carry the real Hindi
+      // translation from the catalog / expansion indexes above (Item 3).
+      surahs = mergeSurahs(results[0], results[1], hindiForReader);
 
       loaded = true;
       return api;
@@ -244,13 +261,16 @@
   }
 
   // Translation for an ayah entry in the UI language.
-  // Hindi has no Quran translation in the surah data: return English with
-  // fallback=true so the UI labels it "Translation: English".
+  // Hindi: catalog/expansion ayahs carry a real Hindi translation — use
+  // it. Reader entries now carry one too where it exists (Item 3); the
+  // few without fall back to English with fallback=true so the UI labels
+  // them "Translation: English". Nothing is invented.
   function translationFor(entry, lang) {
     if (lang === 'bn') return { text: entry.bangla || '', langUsed: 'bn', fallback: false };
     if (lang === 'en') return { text: entry.english || '', langUsed: 'en', fallback: false };
-    // Hindi: catalog/expansion ayahs carry a real Hindi translation — use it.
-    // The 18-surah reader entries have no Hindi field, so they fall back to English (labelled).
+    // Hindi: use the real translation where the entry carries one
+    // (catalog/expansion ayahs and, since Item 3, reader ayahs too);
+    // otherwise fall back to English with fallback=true (labelled).
     if (entry.hindi) return { text: entry.hindi, langUsed: 'hi', fallback: false };
     return { text: entry.english || '', langUsed: 'en', fallback: true };
   }
@@ -266,6 +286,21 @@
   function surahRefText(source) {
     var parts = (source || '').split('—');
     return parts.length > 1 ? parts[1].trim() : (source || '').trim();
+  }
+
+  // Reader Hindi coverage (Item 3, for the Node harness): total reader
+  // ayahs, how many carry a real Hindi translation, and the exact
+  // (surah, ayah) pairs that fall back to English.
+  function hindiCoverage() {
+    var total = 0, withHindi = 0, missing = [];
+    surahs.forEach(function (s) {
+      s.ayahs.forEach(function (a) {
+        total++;
+        if (a.hindi) withHindi++;
+        else missing.push({ surah: s.number, ayah: a.number });
+      });
+    });
+    return { total: total, withHindi: withHindi, missing: missing };
   }
 
   function getSurah(number) {
@@ -290,7 +325,8 @@
     revelationType: revelationType,
     translationFor: translationFor,
     sourceFor: sourceFor,
-    surahRefText: surahRefText
+    surahRefText: surahRefText,
+    hindiCoverage: hindiCoverage
   };
 
   return api;
