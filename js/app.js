@@ -60,6 +60,10 @@
       shareAyah: 'শেয়ার করুন',
       shared: 'শেয়ার হয়েছে ✓',
       copied: 'কপি হয়েছে ✓',
+      shareSheetTitle: 'শেয়ার করুন',
+      shareSheetNote: 'WhatsApp, Facebook, X ও Telegram-এ লেখা আগে থেকে ভরা থাকবে। Messenger ও Instagram-এ লেখা কপি করে খুলবে।',
+      shareSheetCopy: 'টেক্সট কপি করুন',
+      shareSheetClose: 'বন্ধ করুন',
       noPassage: 'এই আয়াতের জন্য অতিরিক্ত অংশের তথ্য নেই — শুধু এই আয়াতটি দেখানো হচ্ছে।',
       partialPassage: 'অংশের {shown} / {total}টি আয়াত উপলব্ধ।',
       surahListTitle: 'সূরাসমূহ',
@@ -194,6 +198,10 @@
       shareAyah: 'Share',
       shared: 'Shared ✓',
       copied: 'Copied ✓',
+      shareSheetTitle: 'Share',
+      shareSheetNote: 'Text is prefilled for WhatsApp, Facebook, X and Telegram. For Messenger and Instagram the text is copied and the site opens.',
+      shareSheetCopy: 'Copy text',
+      shareSheetClose: 'Close',
       noPassage: 'No additional passage ayahs are available for this ayah — showing this ayah only.',
       partialPassage: 'Only {shown} of {total} passage ayahs available.',
       surahListTitle: 'Surahs',
@@ -328,6 +336,10 @@
       shareAyah: 'शेयर करें',
       shared: 'शेयर हो गया ✓',
       copied: 'कॉपी हो गया ✓',
+      shareSheetTitle: 'शेयर करें',
+      shareSheetNote: 'WhatsApp, Facebook, X और Telegram में टेक्स्ट पहले से भरा होगा। Messenger और Instagram के लिए टेक्स्ट कॉपी होकर साइट खुलेगी।',
+      shareSheetCopy: 'टेक्स्ट कॉपी करें',
+      shareSheetClose: 'बंद करें',
       noPassage: 'इस आयत के लिए अतिरिक्त अंश उपलब्ध नहीं है — केवल यह आयत दिखाई जा रही है।',
       partialPassage: 'अंश की केवल {shown} / {total} आयतें उपलब्ध हैं।',
       surahListTitle: 'सूरहें',
@@ -1354,14 +1366,19 @@
     renderQuran();
   }
 
-  // Share exactly ONE item (the single-item rule): Web Share API with a
-  // clipboard fallback. Used by both the Quran and Hadith tabs.
-  function doShare(title, text, feedbackEl) {
-    function showFeedback(msg) {
-      feedbackEl.textContent = msg;
-      feedbackEl.hidden = false;
-      setTimeout(function () { feedbackEl.hidden = true; }, 3000);
-    }
+  // Share exactly ONE item (the single-item rule).
+  // Mobile (navigator.share exists): the native share sheet, unchanged.
+  // Desktop (no Web Share API): the app's OWN share sheet (Item 4) with
+  // per-platform buttons prefilled with Title + hashtags + description +
+  // app link. Intents/links only — no auto-posting, no logins, no APIs.
+  function showShareFeedback(feedbackEl, msg) {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = msg;
+    feedbackEl.hidden = false;
+    setTimeout(function () { feedbackEl.hidden = true; }, 3000);
+  }
+
+  function copyShareText(text, feedbackEl) {
     function legacyCopy() {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -1369,28 +1386,82 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); showFeedback(t('copied')); } catch (e) { /* clipboard unavailable */ }
+      try { document.execCommand('copy'); showShareFeedback(feedbackEl, t('copied')); } catch (e) { /* clipboard unavailable */ }
       document.body.removeChild(ta);
     }
-    function copyFallback() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          showFeedback(t('copied'));
-        }, legacyCopy);
-      } else {
-        legacyCopy();
-      }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showShareFeedback(feedbackEl, t('copied'));
+      }, legacyCopy);
+    } else {
+      legacyCopy();
     }
+  }
+
+  // Login-free web share intents. Messenger and Instagram have NO such
+  // intent on the web (Messenger needs a Facebook app id; Instagram has
+  // no web share endpoint at all) — those two copy the text and open
+  // the site instead (see shareViaPlatform). YouTube has no share
+  // intent for text — it only appears for video shares (opts.video).
+  function shareIntentUrl(platform, title, text) {
+    var encText = encodeURIComponent(text);
+    var encLink = encodeURIComponent(NurDua.appLink);
+    switch (platform) {
+      case 'whatsapp': return 'https://wa.me/?text=' + encText;
+      case 'facebook': return 'https://www.facebook.com/sharer/sharer.php?u=' + encLink + '&quote=' + encText;
+      case 'x': return 'https://twitter.com/intent/tweet?text=' + encText;
+      case 'telegram': return 'https://t.me/share/url?url=' + encLink + '&text=' + encText;
+      case 'youtube': return 'https://www.youtube.com/upload';
+      default: return null;
+    }
+  }
+
+  var currentShare = null; // { title, text, video, feedbackEl } while the sheet is open
+
+  function openShareSheet(title, text, feedbackEl, opts) {
+    currentShare = { title: title, text: text, video: !!(opts && opts.video), feedbackEl: feedbackEl };
+    $('shareSheetTitle').textContent = t('shareSheetTitle');
+    $('shareSheetNote').textContent = t('shareSheetNote');
+    $('shareSheetPreview').textContent = text;
+    $('shareSheetCopyBtn').textContent = t('shareSheetCopy');
+    $('shareSheetCloseBtn').textContent = t('shareSheetClose');
+    // YouTube is for VIDEO shares only — never for text/image shares.
+    $('shareYoutubeBtn').hidden = !currentShare.video;
+    $('shareModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeShareSheet() {
+    $('shareModal').hidden = true;
+    document.body.style.overflow = '';
+    currentShare = null;
+  }
+
+  function shareViaPlatform(platform) {
+    if (!currentShare) return;
+    var text = currentShare.text;
+    if (platform === 'messenger' || platform === 'instagram') {
+      copyShareText(text, $('shareSheetFeedback'));
+      window.open(platform === 'messenger' ? 'https://www.messenger.com/' : 'https://www.instagram.com/', '_blank');
+      closeShareSheet();
+      return;
+    }
+    var url = shareIntentUrl(platform, currentShare.title, text);
+    if (url) window.open(url, '_blank');
+    closeShareSheet();
+  }
+
+  function doShare(title, text, feedbackEl, opts) {
     if (navigator.share) {
       navigator.share({ title: title, text: text }).then(function () {
-        showFeedback(t('shared'));
+        showShareFeedback(feedbackEl, t('shared'));
       }, function (err) {
         // User cancelled the share sheet: stay silent. Any other error:
         // fall back to copying.
-        if (err && err.name !== 'AbortError') copyFallback();
+        if (err && err.name !== 'AbortError') copyShareText(text, feedbackEl);
       });
     } else {
-      copyFallback();
+      openShareSheet(title, text, feedbackEl, opts);
     }
   }
 
@@ -1405,6 +1476,7 @@
       tr.text,
       NurQuran.sourceFor(dailyAyahEntry, lang),
       '',
+      NurDua.appLink,
       '#নূরবাংলা #NurBangla'
     ].join('\n');
     doShare(dailyAyahTitle, text, $('shareFeedback'));
@@ -1952,6 +2024,7 @@
       NurHadith.translationFor(entry, lang),
       NurHadith.sourceFor(entry, lang),
       '',
+      NurDua.appLink,
       '#নূরবাংলা #NurBangla'
     ].join('\n');
     doShare(title, text, feedbackEl);
@@ -2290,6 +2363,19 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('guideModal').hidden) closePrayerGuide();
+      if (e.key === 'Escape' && !$('shareModal').hidden) closeShareSheet();
+    });
+
+    // Share sheet (Item 4) — delegation, the sheet is re-opened per share.
+    $('shareSheetCloseBtn').addEventListener('click', closeShareSheet);
+    $('shareOverlay').addEventListener('click', closeShareSheet);
+    $('shareSheetCopyBtn').addEventListener('click', function () {
+      if (currentShare) copyShareText(currentShare.text, $('shareSheetFeedback'));
+    });
+    $('sharePlatforms').addEventListener('click', function (e) {
+      var btn = e.target.closest('.share-platform-btn');
+      if (!btn || !currentShare) return;
+      shareViaPlatform(btn.getAttribute('data-platform'));
     });
 
     // Side panel quick links (Fix 2).
