@@ -42,6 +42,8 @@
       maghribRakat: '৩ ফরয, ২ সুন্নত, ২ নফল',
       ishaRakat: '৪ ফরয, ২ সুন্নত, ২ নফল, ৩ বিতর',
       makruhSunrise: 'সূর্যোদয়', makruhZawal: 'যাওয়াল', makruhSunset: 'সূর্যাস্ত',
+      makruhTitle: 'মাকরুহ সময়',
+      makruhNow: 'এখন চলছে',
       method: 'হিসাব পদ্ধতি',
       asrMethod: 'আসর',
       hanafi: 'হানাফি', shafi: 'শাফেয়ী',
@@ -172,6 +174,8 @@
       maghribRakat: '3 Fard, 2 Sunnah, 2 Nafl',
       ishaRakat: '4 Fard, 2 Sunnah, 2 Nafl, 3 Witr',
       makruhSunrise: 'Sunrise', makruhZawal: 'Zawal', makruhSunset: 'Sunset',
+      makruhTitle: 'Makruh times',
+      makruhNow: 'running now',
       method: 'Method',
       asrMethod: 'Asr',
       hanafi: 'Hanafi', shafi: "Shafi'i",
@@ -302,6 +306,8 @@
       maghribRakat: '३ फ़र्ज़, २ सुन्नत, २ नफ़्ल',
       ishaRakat: '४ फ़र्ज़, २ सुन्नत, २ नफ़्ल, ३ वित्र',
       makruhSunrise: 'सूर्योदय', makruhZawal: 'ज़वाल', makruhSunset: 'सूर्यास्त',
+      makruhTitle: 'मकरूह समय',
+      makruhNow: 'अभी चल रहा है',
       method: 'विधि',
       asrMethod: 'अस्र',
       hanafi: 'हनफ़ी', shafi: "शाफ़ई",
@@ -978,7 +984,30 @@
     var methodTitle = (METHOD_TITLES[schedule.appliedMethod] || METHOD_TITLES.BANGLADESH_KARACHI)[lang];
     $('methodNote').textContent = t('method') + ': ' + methodTitle + ' • ' + t('asrMethod') + ': ' + t('hanafi');
 
+    renderMakruhLine();
     renderSidePanel();
+  }
+
+  // Makruh windows for today (Item 1, Dec 2026): one line under the
+  // timetable, built from the same single MakruhRules source as the
+  // prayer times (schedule.forbidden) — never a second definition.
+  // The window currently running (if any) is marked with its end time.
+  function renderMakruhLine() {
+    var el = $('makruhLine');
+    if (!el || !schedule) return;
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var active = NurPrayer.getActiveForbiddenWindow(nowMin, schedule);
+    var parts = schedule.forbidden.map(function (w) {
+      var kindLabel = w.kind === 'SUNRISE' ? t('makruhSunrise')
+        : w.kind === 'ZAWAL' ? t('makruhZawal') : t('makruhSunset');
+      var seg = kindLabel + ' ' + formatTime12h(w.startMinute) + '–' + formatTime12h(w.endMinute);
+      if (active && active.kind === w.kind) {
+        seg += ' (' + t('makruhNow') + ', ' + t('until') + ' ' + formatTime12h(w.endMinute) + ')';
+      }
+      return seg;
+    });
+    el.textContent = t('makruhTitle') + ': ' + parts.join(' • ');
   }
 
   // Desktop side panel (Fix 2): today's times at a glance + quick links.
@@ -1119,6 +1148,8 @@
     var next = NurPrayer.computeNextWaqt(nowSec, schedule, tomorrowFajr);
     $('nextLabel').textContent = (next.isTomorrow ? t('nextPrayerTomorrow') : t('nextPrayer')) + ': ' + t(next.waqt);
     $('countdownTime').textContent = formatCountdown(next.remainingSeconds);
+    // Keep the makruh line's "running now" marker live as windows open/close.
+    renderMakruhLine();
   }
 
   // ---- Quran (Phase 2) -----------------------------------------------------
