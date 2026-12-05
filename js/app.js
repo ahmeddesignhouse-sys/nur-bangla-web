@@ -83,6 +83,7 @@
       dailyHadithEyebrow: 'আজকের হাদিস',
       dailyHadithTitle: 'নূর বাংলা আজকের হাদিস — {source} • {hijri}',
       playAudio: '▶ শুনুন',
+      banglaAudio: 'বাংলা অডিও',
       pauseAudio: '⏸ থামান',
       playWholeSurah: '▶ পুরো সূরা শুনুন',
       stopWholeSurah: '⏸ থামান',
@@ -221,6 +222,7 @@
       dailyHadithEyebrow: "Today's Hadith",
       dailyHadithTitle: "Nur Bangla Today's Hadith — {source} • {hijri}",
       playAudio: '▶ Listen',
+      banglaAudio: 'Bangla audio',
       pauseAudio: '⏸ Pause',
       playWholeSurah: '▶ Listen to whole Surah',
       stopWholeSurah: '⏸ Stop',
@@ -359,6 +361,7 @@
       dailyHadithEyebrow: 'आज की हदीस',
       dailyHadithTitle: 'नूर बांग्ला आज की हदीस — {source} • {hijri}',
       playAudio: '▶ सुनें',
+      banglaAudio: 'बांग्ला ऑडियो',
       pauseAudio: '⏸ रोकें',
       playWholeSurah: '▶ पूरी सूरह सुनें',
       stopWholeSurah: '⏸ रोकें',
@@ -786,8 +789,14 @@
   var audioSpeed = 1;           // 0.75 | 1 | 1.25 | 1.5, persisted
   var audio = null;             // one shared <audio> element
   var audioPlayingId = null;    // id currently loaded in the player, else null
-  var audioContext = 'daily';   // 'daily' | 'reader' — which play button owns it
+  var audioContext = 'daily';   // 'daily' | 'reader' | 'bookreader' — which play button owns it
   var audioTriedV2 = false;     // v2 fallback already attempted for this id
+
+  // Book Reader audio (Item 8, Dec 2026): which books get a Play button
+  // on every hadith row. The Bangla audio files already exist and are
+  // hosted (hadith-audio-v1/v2) — this only wires the buttons. Bangla
+  // FIRST, Bukhari FIRST; enabling another book later is one line here.
+  var BOOK_AUDIO = { 'Sahih al-Bukhari': true };
 
   // ---- Quran audio (Fix 1) state --------------------------------------------
   var quranAudio = null;        // one shared <audio> element for ayah recitation
@@ -1605,13 +1614,22 @@
     var bookLabel = NurHadith.bookName(b, lang);
     $('bookReaderName').textContent = bookLabel;
     $('bookReaderMeta').textContent = countHadiths(b.count);
+    // Book Reader audio (Item 8): a Play button on every row, but ONLY
+    // for books enabled in BOOK_AUDIO (Bukhari first). The reader stays
+    // translation-only — no Arabic is added. Other books stay text-only.
+    var hasAudio = !!BOOK_AUDIO[b.key];
     var html = '';
     b.hadiths.forEach(function (h, i) {
       html += '<div class="br-item reveal" style="--reveal-delay:' + Math.min(i * 40, 300) + 'ms">' +
         '<p class="br-head">' + esc(bookLabel) + ' • ' +
         esc(template('hadithNumber', { n: digits(i + 1) })) + '</p>' +
         '<p class="br-text">' + esc(NurHadith.translationFor(h, lang)) + '</p>' +
-        '<p class="br-source">' + esc(NurHadith.sourceFor(h, lang)) + '</p></div>';
+        '<p class="br-source">' + esc(NurHadith.sourceFor(h, lang)) + '</p>';
+      if (hasAudio) {
+        html += '<div class="br-audio-row"><button type="button" class="br-play-btn" data-hadith="' + esc(h.id) + '">' +
+          esc(t('playAudio')) + ' • ' + esc(t('banglaAudio')) + '</button></div>';
+      }
+      html += '</div>';
     });
     $('bookReaderBody').innerHTML = html;
   }
@@ -1678,6 +1696,7 @@
     // still reflect the live player state.
     $('dailyAudioStatus').hidden = true;
     $('readerAudioStatus').hidden = true;
+    $('bookReaderAudioStatus').hidden = true;
 
     renderDailyHadith();
     renderTopicChips();
@@ -1767,7 +1786,8 @@
     var context = audioContext;
     audioPlayingId = null;
     updatePlayButtons();
-    var el = context === 'reader' ? $('readerAudioStatus') : $('dailyAudioStatus');
+    var el = context === 'reader' ? $('readerAudioStatus')
+      : context === 'bookreader' ? $('bookReaderAudioStatus') : $('dailyAudioStatus');
     el.textContent = t('audioComingSoon');
     el.hidden = false;
   }
@@ -1788,6 +1808,11 @@
     }
     if (dailyHadithEntry) $('dailyPlayBtn').textContent = labelFor(dailyHadithEntry.id);
     if (readerHadithId) $('readerPlayBtn').textContent = labelFor(readerHadithId);
+    // Book Reader rows (Item 8): every Bukhari row's button follows the
+    // same player state (playing another hadith flips this one back).
+    document.querySelectorAll('.br-play-btn').forEach(function (btn) {
+      btn.textContent = labelFor(btn.getAttribute('data-hadith')) + ' • ' + t('banglaAudio');
+    });
   }
 
   function playHadith(id, context) {
@@ -1810,7 +1835,8 @@
     audioTriedV2 = false;
     a.playbackRate = audioSpeed;
     a.src = NurHadith.audioUrlV1(id);
-    var statusEl = context === 'reader' ? $('readerAudioStatus') : $('dailyAudioStatus');
+    var statusEl = context === 'reader' ? $('readerAudioStatus')
+      : context === 'bookreader' ? $('bookReaderAudioStatus') : $('dailyAudioStatus');
     statusEl.textContent = t('audioLoading');
     statusEl.hidden = false;
     a.play().then(function () {
@@ -2458,6 +2484,11 @@
     $('hadithReaderBackBtn').addEventListener('click', backFromReader);
     $('hadithBookReaderBackBtn').addEventListener('click', backFromReader);
     $('readBookBtn').addEventListener('click', openBookReader);
+    // Book Reader audio (Item 8) — delegation, rows re-render per book.
+    $('bookReaderBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('.br-play-btn');
+      if (btn) playHadith(btn.getAttribute('data-hadith'), 'bookreader');
+    });
 
     // Dua (Phase 4) events.
     $('duaSearch').addEventListener('input', function (e) {
