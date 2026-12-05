@@ -27,6 +27,11 @@
   var DATA_FILE = 'data/duas_catalog.json';
   var HASHTAGS = '#নূরবাংলা #NurBangla #দোয়া #Dua #IslamicReminder';
 
+  // The web app's own link, shared in every share text and used by the
+  // share sheet's per-platform intents (Item 4, Dec 2026). Single
+  // definition — app.js reads it as NurDua.appLink.
+  var WEB_APP_LINK = 'https://ahmeddesignhouse-sys.github.io/nur-bangla-web/';
+
   // Canonical display order of the 22 categories.
   var CATEGORY_ORDER = [
     'morning', 'evening', 'before_sleep', 'after_prayer', 'wudu',
@@ -196,7 +201,7 @@
   }
 
   // Share text for EXACTLY ONE dua (the single-item rule): title,
-  // Arabic, transliteration, translation, reference, hashtags.
+  // Arabic, transliteration, translation, reference, app link, hashtags.
   // Text share only — no image/video rendering on the web.
   function buildShareText(entry, lang, hijriText) {
     return [
@@ -207,6 +212,7 @@
       meaningFor(entry, lang),
       referenceFor(entry, lang),
       '',
+      WEB_APP_LINK,
       HASHTAGS
     ].join('\n');
   }
@@ -239,6 +245,7 @@
     detailSections: detailSections,
     shareTitle: shareTitle,
     buildShareText: buildShareText,
+    appLink: WEB_APP_LINK,
     hashtags: HASHTAGS
   };
 
